@@ -1,0 +1,7 @@
+target/
+docs/
+perf/
+.git/
+.idea/
+.vscode/
+*.pdf
