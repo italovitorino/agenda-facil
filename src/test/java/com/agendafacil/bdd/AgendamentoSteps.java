@@ -19,7 +19,8 @@ public class AgendamentoSteps {
 
     @Dado("que não há agendamentos para {string}")
     public void noAppointmentsOn(String date) {
-        assertThat(common.db().countAppointments()).isZero();
+        assertThat(common.db().countAppointmentsOn(CommonSteps.date(date)))
+                .as("agendamentos em %s", date).isZero();
     }
 
     @Quando("o cliente {string} solicita o serviço {string} para {string} às {string}")
