@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.transaction.TransactionTimedOutException;
 import org.springframework.validation.FieldError;
@@ -28,8 +29,9 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
  *   <li>Falhas de infraestrutura (banco indisponível, timeout): 503 genérico, sem expor detalhes internos (RC03).</li>
  *   <li>Qualquer outra falha inesperada: 500 genérico.</li>
  * </ul>
- * Os erros de requisição malformada (JSON inválido, parâmetro ausente) ficam a cargo de
- * {@link ResponseEntityExceptionHandler}.
+ * Os demais erros de requisição (parâmetro ausente ou inválido, método não suportado) ficam a cargo de
+ * {@link ResponseEntityExceptionHandler}. O corpo ilegível (JSON malformado, data em formato inválido)
+ * recebe uma mensagem própria, em português.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
@@ -38,6 +40,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             "Serviço temporariamente indisponível. Nenhuma alteração foi realizada; tente novamente em instantes.";
     public static final String UNEXPECTED_MESSAGE =
             "Erro interno inesperado. Nenhuma alteração foi realizada.";
+    public static final String UNREADABLE_BODY_MESSAGE =
+            "O corpo da requisição não pôde ser lido. Verifique o JSON e os formatos: datas e horários em ISO-8601, "
+                    + "sem fuso horário, no fuso do estabelecimento (por exemplo, 2030-03-11T10:00:00).";
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
@@ -84,6 +89,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 "Um ou mais campos da requisição são inválidos.");
         body.setProperty("errors", errors);
         return ResponseEntity.badRequest().body(body);
+    }
+
+    /** JSON malformado ou valor em formato inválido (por exemplo, data com fuso horário): 400 com orientação em português. */
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(
+            HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return ResponseEntity.badRequest().body(problem(HttpStatus.BAD_REQUEST, "Requisição malformada", UNREADABLE_BODY_MESSAGE));
     }
 
     private static ProblemDetail problem(HttpStatus status, String title, String detail) {
