@@ -1,0 +1,144 @@
+-------------------------------------------------------------------------------
+Test set: com.agendafacil.integration.ConcurrentCancellationIT
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 10, Errors: 0, Skipped: 0, Time elapsed: 8.524 s <<< FAILURE! -- in com.agendafacil.integration.ConcurrentCancellationIT
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[1] -- Time elapsed: 0.539 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[2] -- Time elapsed: 0.048 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[3] -- Time elapsed: 0.048 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[4] -- Time elapsed: 0.047 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[5] -- Time elapsed: 0.044 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[6] -- Time elapsed: 0.040 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[7] -- Time elapsed: 0.044 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[8] -- Time elapsed: 0.043 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[9] -- Time elapsed: 0.057 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+
+com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds()[10] -- Time elapsed: 0.045 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {200=10L, 409=10L}
+to contain only:
+  [409=19L, 200=1L]
+map entries not found:
+  [409=19L, 200=1L]
+and map entries not expected:
+  [200=10L, 409=10L]
+
+	at com.agendafacil.integration.ConcurrentCancellationIT.onlyOneOfManySimultaneousCancellationsOfTheSameAppointmentSucceeds(ConcurrentCancellationIT.java:74)
+

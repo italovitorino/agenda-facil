@@ -2,9 +2,19 @@
 -- Estado determinístico do banco para os experimentos de desempenho.
 -- Executado antes de CADA experimento, garantindo que A e B partem do mesmo estado.
 --
--- 365 dias a partir de 04/01/2027, 8 agendamentos confirmados por dia
+-- 365 dias a partir de :start_date, 8 agendamentos confirmados por dia
 -- (2.920 linhas), em horários fixos e sem sobreposição, usando os 3 serviços.
+--
+-- :start_date é informado pelos scripts run-experiment.* (CURRENT_DATE + 30), que passam
+-- a mesma data ao k6 (START_DATE). Como a aplicação usa o relógio real, os dias semeados
+-- precisam estar no futuro: datas passadas não têm horários livres e reduziriam a carga.
+-- Executado sem a variável, o seed também usa CURRENT_DATE + 30.
 -- ============================================================================
+\if :{?start_date}
+\else
+SELECT (CURRENT_DATE + 30)::text AS start_date \gset
+\endif
+
 BEGIN;
 
 TRUNCATE TABLE appointments RESTART IDENTITY;
@@ -13,10 +23,10 @@ INSERT INTO appointments (service_id, client_name, client_contact, start_at, end
 SELECT t.service_id,
        format('Cliente %s-%s', d.n, t.ord),
        format('cliente%s.%s@perf.test', d.n, t.ord),
-       (DATE '2027-01-04' + d.n) + t.start_time,
-       (DATE '2027-01-04' + d.n) + t.start_time + make_interval(mins => s.duration_minutes),
+       (DATE :'start_date' + d.n) + t.start_time,
+       (DATE :'start_date' + d.n) + t.start_time + make_interval(mins => s.duration_minutes),
        'CONFIRMED',
-       TIMESTAMP '2026-12-01 00:00'
+       LOCALTIMESTAMP(0)
 FROM generate_series(0, 364) AS d(n)
 CROSS JOIN (VALUES
     (1, TIME '08:00', 1),   -- 08:00-08:30

@@ -1,0 +1,342 @@
+﻿==> Subindo banco e aplicação
+powershell :  Image agenda-facil:1.0.0 Building 
+No linha:1 caractere:419
++ ... B') { $n++; powershell -NoProfile -ExecutionPolicy Bypass -File .\per ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image agenda-facil:1.0.0 Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+#1 [internal] load local bake definitions
+#1 reading from stdin 507B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 619B 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.6s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+#5 DONE 0.5s
+
+#6 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#6 DONE 0.5s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 88B done
+#7 DONE 0.0s
+
+#8 [build 1/7] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:eb239215d8ac266fa3bee3a79b24274dcfb53ce7e762d24d2147685435b1aaec
+#8 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:eb239215d8ac266fa3bee3a79b24274dcfb53ce7e762d24d2147685435b1aaec 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:25-jre@sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c
+#9 resolve docker.io/library/eclipse-temurin:25-jre@sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c 0.0s done
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 5.62kB done
+#10 DONE 0.0s
+
+#11 [stage-1 3/4] RUN useradd --system --no-create-home agenda
+#11 CACHED
+
+#12 [build 2/7] WORKDIR /workspace
+#12 CACHED
+
+#13 [build 4/7] COPY .mvn .mvn
+#13 CACHED
+
+#14 [build 6/7] COPY src src
+#14 CACHED
+
+#15 [stage-1 2/4] WORKDIR /app
+#15 CACHED
+
+#16 [build 3/7] COPY mvnw pom.xml ./
+#16 CACHED
+
+#17 [build 5/7] RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
+#17 CACHED
+
+#18 [build 7/7] RUN ./mvnw -B -q package -Dmaven.test.skip=true
+#18 CACHED
+
+#19 [stage-1 4/4] COPY --from=build /workspace/target/agenda-facil-*.jar app.jar
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:7351367c3d79f14115d204bf9d5cf6ec97527eab7e99ec85b29e7d1335061b80 done
+#20 exporting config sha256:6abc71adee53ffb773cdb8efca115c09dd4e92de6fe727d4ca33c100f1584c09 done
+#20 exporting attestation manifest sha256:9568aa5540e74148ff61ee96882483a7b9a250f5c19f0830aab83d0424c9f4f8 0.0s done
+#20 exporting manifest list sha256:1e075371d4b9bca7ac7ce1eef8d1e110c9b0ccd4516bb221da3f895acece5d92 0.0s done
+#20 naming to docker.io/library/agenda-facil:1.0.0
+#20 naming to docker.io/library/agenda-facil:1.0.0 done
+#20 unpacking to docker.io/library/agenda-facil:1.0.0 0.0s done
+#20 DONE 0.1s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image agenda-facil:1.0.0 Built 
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Recreate 
+ Container agenda-facil-app-1 Recreated 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-app-1 Starting 
+ Container agenda-facil-app-1 Started 
+ Container agenda-facil-app-1 Restarting 
+ Container agenda-facil-app-1 Started 
+==> Aguardando a API
+==> Restaurando o estado do banco
+BEGIN
+TRUNCATE TABLE
+INSERT 0 2920
+COMMIT
+ANALYZE
+ agendamentos_semeados | primeiro_dia | ultimo_dia 
+-----------------------+--------------+------------
+                  2920 | 2027-01-07   | 2028-01-06
+(1 row)
+
+==> Aquecimento (descartado)
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Running 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-k6-run-9fbd74c57d74 Creating 
+ Container agenda-facil-k6-run-9fbd74c57d74 Created 
+
+===== Experimento WARMUP: 20 VUs por 60s =====
+Dias consultados ....... 365 a partir de 2027-01-07
+Requisições ............ 282018
+Tempo médio ............ 4.04 ms
+Mediana ................ 3.41 ms
+p90 / p95 / p99 ........ 6.43 / 8.32 / 15.22 ms
+Máximo ................. 75.5 ms
+Requisições/s (RPS) .... 4700.31
+Taxa de erros .......... 0.00 %
+Checks aprovados ....... 100.00 %
+==> Experimento B
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Running 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-k6-run-2f6046bf6bb4 Creating 
+ Container agenda-facil-k6-run-2f6046bf6bb4 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: availability-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 1m10s max duration (incl. graceful stop):
+              * availability: 30 looping VUs for 1m0s (gracefulStop: 10s)
+
+
+running (0m01.0s), 30/30 VUs, 2597 complete and 0 interrupted iterations
+availability   [   2% ] 30 VUs  0m01.0s/1m0s
+
+running (0m02.0s), 30/30 VUs, 6277 complete and 0 interrupted iterations
+availability   [   3% ] 30 VUs  0m02.0s/1m0s
+
+running (0m03.0s), 30/30 VUs, 11251 complete and 0 interrupted iterations
+availability   [   5% ] 30 VUs  0m03.0s/1m0s
+
+running (0m04.0s), 30/30 VUs, 16170 complete and 0 interrupted iterations
+availability   [   7% ] 30 VUs  0m04.0s/1m0s
+
+running (0m05.0s), 30/30 VUs, 21226 complete and 0 interrupted iterations
+availability   [   8% ] 30 VUs  0m05.0s/1m0s
+
+running (0m06.0s), 30/30 VUs, 26016 complete and 0 interrupted iterations
+availability   [  10% ] 30 VUs  0m06.0s/1m0s
+
+running (0m07.0s), 30/30 VUs, 30864 complete and 0 interrupted iterations
+availability   [  12% ] 30 VUs  0m07.0s/1m0s
+
+running (0m08.0s), 30/30 VUs, 34728 complete and 0 interrupted iterations
+availability   [  13% ] 30 VUs  0m08.0s/1m0s
+
+running (0m09.0s), 30/30 VUs, 39776 complete and 0 interrupted iterations
+availability   [  15% ] 30 VUs  0m09.0s/1m0s
+
+running (0m10.0s), 30/30 VUs, 44392 complete and 0 interrupted iterations
+availability   [  17% ] 30 VUs  0m10.0s/1m0s
+
+running (0m11.0s), 30/30 VUs, 48926 complete and 0 interrupted iterations
+availability   [  18% ] 30 VUs  0m11.0s/1m0s
+
+running (0m12.0s), 30/30 VUs, 52927 complete and 0 interrupted iterations
+availability   [  20% ] 30 VUs  0m12.0s/1m0s
+
+running (0m13.0s), 30/30 VUs, 55772 complete and 0 interrupted iterations
+availability   [  22% ] 30 VUs  0m13.0s/1m0s
+
+running (0m14.0s), 30/30 VUs, 59878 complete and 0 interrupted iterations
+availability   [  23% ] 30 VUs  0m14.0s/1m0s
+
+running (0m15.0s), 30/30 VUs, 64617 complete and 0 interrupted iterations
+availability   [  25% ] 30 VUs  0m15.0s/1m0s
+
+running (0m16.0s), 30/30 VUs, 70334 complete and 0 interrupted iterations
+availability   [  27% ] 30 VUs  0m16.0s/1m0s
+
+running (0m17.0s), 30/30 VUs, 75736 complete and 0 interrupted iterations
+availability   [  28% ] 30 VUs  0m17.0s/1m0s
+
+running (0m18.0s), 30/30 VUs, 80170 complete and 0 interrupted iterations
+availability   [  30% ] 30 VUs  0m18.0s/1m0s
+
+running (0m19.0s), 30/30 VUs, 85372 complete and 0 interrupted iterations
+availability   [  32% ] 30 VUs  0m19.0s/1m0s
+
+running (0m20.0s), 30/30 VUs, 90831 complete and 0 interrupted iterations
+availability   [  33% ] 30 VUs  0m20.0s/1m0s
+
+running (0m21.0s), 30/30 VUs, 96170 complete and 0 interrupted iterations
+availability   [  35% ] 30 VUs  0m21.0s/1m0s
+
+running (0m22.0s), 30/30 VUs, 101762 complete and 0 interrupted iterations
+availability   [  37% ] 30 VUs  0m22.0s/1m0s
+
+running (0m23.0s), 30/30 VUs, 106890 complete and 0 interrupted iterations
+availability   [  38% ] 30 VUs  0m23.0s/1m0s
+
+running (0m24.0s), 30/30 VUs, 112574 complete and 0 interrupted iterations
+availability   [  40% ] 30 VUs  0m24.0s/1m0s
+
+running (0m25.0s), 30/30 VUs, 118139 complete and 0 interrupted iterations
+availability   [  42% ] 30 VUs  0m25.0s/1m0s
+
+running (0m26.0s), 30/30 VUs, 124018 complete and 0 interrupted iterations
+availability   [  43% ] 30 VUs  0m26.0s/1m0s
+
+running (0m27.0s), 30/30 VUs, 129737 complete and 0 interrupted iterations
+availability   [  45% ] 30 VUs  0m27.0s/1m0s
+
+running (0m28.0s), 30/30 VUs, 134992 complete and 0 interrupted iterations
+availability   [  47% ] 30 VUs  0m28.0s/1m0s
+
+running (0m29.0s), 30/30 VUs, 140680 complete and 0 interrupted iterations
+availability   [  48% ] 30 VUs  0m29.0s/1m0s
+
+running (0m30.0s), 30/30 VUs, 146039 complete and 0 interrupted iterations
+availability   [  50% ] 30 VUs  0m30.0s/1m0s
+
+running (0m31.0s), 30/30 VUs, 151943 complete and 0 interrupted iterations
+availability   [  52% ] 30 VUs  0m31.0s/1m0s
+
+running (0m32.0s), 30/30 VUs, 157750 complete and 0 interrupted iterations
+availability   [  53% ] 30 VUs  0m32.0s/1m0s
+
+running (0m33.0s), 30/30 VUs, 163200 complete and 0 interrupted iterations
+availability   [  55% ] 30 VUs  0m33.0s/1m0s
+
+running (0m34.0s), 30/30 VUs, 169065 complete and 0 interrupted iterations
+availability   [  57% ] 30 VUs  0m34.0s/1m0s
+
+running (0m35.0s), 30/30 VUs, 175069 complete and 0 interrupted iterations
+availability   [  58% ] 30 VUs  0m35.0s/1m0s
+
+running (0m36.0s), 30/30 VUs, 180919 complete and 0 interrupted iterations
+availability   [  60% ] 30 VUs  0m36.0s/1m0s
+
+running (0m37.0s), 30/30 VUs, 186945 complete and 0 interrupted iterations
+availability   [  62% ] 30 VUs  0m37.0s/1m0s
+
+running (0m38.0s), 30/30 VUs, 192155 complete and 0 interrupted iterations
+availability   [  63% ] 30 VUs  0m38.0s/1m0s
+
+running (0m39.0s), 30/30 VUs, 198063 complete and 0 interrupted iterations
+availability   [  65% ] 30 VUs  0m39.0s/1m0s
+
+running (0m40.0s), 30/30 VUs, 203742 complete and 0 interrupted iterations
+availability   [  67% ] 30 VUs  0m40.0s/1m0s
+
+running (0m41.0s), 30/30 VUs, 209745 complete and 0 interrupted iterations
+availability   [  68% ] 30 VUs  0m41.0s/1m0s
+
+running (0m42.0s), 30/30 VUs, 215455 complete and 0 interrupted iterations
+availability   [  70% ] 30 VUs  0m42.0s/1m0s
+
+running (0m43.0s), 30/30 VUs, 221162 complete and 0 interrupted iterations
+availability   [  72% ] 30 VUs  0m43.0s/1m0s
+
+running (0m44.0s), 30/30 VUs, 226715 complete and 0 interrupted iterations
+availability   [  73% ] 30 VUs  0m44.0s/1m0s
+
+running (0m45.0s), 30/30 VUs, 231646 complete and 0 interrupted iterations
+availability   [  75% ] 30 VUs  0m45.0s/1m0s
+
+running (0m46.0s), 30/30 VUs, 237612 complete and 0 interrupted iterations
+availability   [  77% ] 30 VUs  0m46.0s/1m0s
+
+running (0m47.0s), 30/30 VUs, 243313 complete and 0 interrupted iterations
+availability   [  78% ] 30 VUs  0m47.0s/1m0s
+
+running (0m48.0s), 30/30 VUs, 248598 complete and 0 interrupted iterations
+availability   [  80% ] 30 VUs  0m48.0s/1m0s
+
+running (0m49.0s), 30/30 VUs, 254480 complete and 0 interrupted iterations
+availability   [  82% ] 30 VUs  0m49.0s/1m0s
+
+running (0m50.0s), 30/30 VUs, 260218 complete and 0 interrupted iterations
+availability   [  83% ] 30 VUs  0m50.0s/1m0s
+
+running (0m51.0s), 30/30 VUs, 265955 complete and 0 interrupted iterations
+availability   [  85% ] 30 VUs  0m51.0s/1m0s
+
+running (0m52.0s), 30/30 VUs, 271791 complete and 0 interrupted iterations
+availability   [  87% ] 30 VUs  0m52.0s/1m0s
+
+running (0m53.0s), 30/30 VUs, 277306 complete and 0 interrupted iterations
+availability   [  88% ] 30 VUs  0m53.0s/1m0s
+
+running (0m54.0s), 30/30 VUs, 283143 complete and 0 interrupted iterations
+availability   [  90% ] 30 VUs  0m54.0s/1m0s
+
+running (0m55.0s), 30/30 VUs, 289086 complete and 0 interrupted iterations
+availability   [  92% ] 30 VUs  0m55.0s/1m0s
+
+running (0m56.0s), 30/30 VUs, 295054 complete and 0 interrupted iterations
+availability   [  93% ] 30 VUs  0m56.0s/1m0s
+
+running (0m57.0s), 30/30 VUs, 300629 complete and 0 interrupted iterations
+availability   [  95% ] 30 VUs  0m57.0s/1m0s
+
+running (0m58.0s), 30/30 VUs, 305794 complete and 0 interrupted iterations
+availability   [  97% ] 30 VUs  0m58.0s/1m0s
+
+running (0m59.0s), 30/30 VUs, 311122 complete and 0 interrupted iterations
+availability   [  98% ] 30 VUs  0m59.0s/1m0s
+
+running (1m00.0s), 30/30 VUs, 316422 complete and 0 interrupted iterations
+availability   [ 100% ] 30 VUs  1m00.0s/1m0s
+
+===== Experimento B: 30 VUs por 1m =====
+Dias consultados ....... 365 a partir de 2027-01-07
+Requisições ............ 316486
+Tempo médio ............ 5.46 ms
+Mediana ................ 4.58 ms
+p90 / p95 / p99 ........ 9.84 / 11.97 / 17.57 ms
+Máximo ................. 108.59 ms
+Requisições/s (RPS) .... 5274.6
+Taxa de erros .......... 0.00 %
+Checks aprovados ....... 100.00 %
+
+running (1m00.0s), 00/30 VUs, 316486 complete and 0 interrupted iterations
+availability ✓ [ 100% ] 30 VUs  1m0s
+==> Resultados em perf\results\

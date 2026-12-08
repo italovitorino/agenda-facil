@@ -1,5 +1,6 @@
 package com.agendafacil.support;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -30,6 +31,12 @@ public final class DatabaseSupport {
 
     public int countAppointments() {
         return jdbc.queryForObject("SELECT count(*) FROM appointments", Integer.class);
+    }
+
+    /** Agendamentos (de qualquer status) que começam no dia informado. */
+    public int countAppointmentsOn(LocalDate day) {
+        return jdbc.queryForObject("SELECT count(*) FROM appointments WHERE start_at >= ? AND start_at < ?",
+                Integer.class, day.atStartOfDay(), day.plusDays(1).atStartOfDay());
     }
 
     public int countConfirmed() {

@@ -2,8 +2,11 @@ package com.agendafacil.appointment;
 
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.agendafacil.appointment.dto.CreateAppointmentRequest;
 import com.agendafacil.catalog.ServiceOffering;
@@ -13,11 +16,15 @@ import com.agendafacil.shared.BusinessRuleException;
 import com.agendafacil.shared.ConflictException;
 import com.agendafacil.shared.NotFoundException;
 
+import jakarta.persistence.criteria.Predicate;
+
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Regras de agendamento (RF02), consulta (RF03) e cancelamento (RF04). */
+/** Regras de agendamento (RF02), consulta e listagem (RF03) e cancelamento (RF04). */
 @Service
 public class AppointmentService {
 
@@ -82,16 +89,39 @@ public class AppointmentService {
         }
     }
 
+    /**
+     * RF03: agendamentos cadastrados, em ordem de horário, com filtros opcionais por dia e por status.
+     * Os cancelados também são listados, porque fazem parte do histórico.
+     */
     @Transactional(readOnly = true)
-    public Appointment findById(Long id) {
-        return appointments.findById(id)
-                .orElseThrow(() -> new NotFoundException("Agendamento " + id + " não encontrado."));
+    public List<Appointment> list(LocalDate date, AppointmentStatus status) {
+        Specification<Appointment> filters = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (date != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("startAt"), date.atStartOfDay()));
+                predicates.add(cb.lessThan(root.get("startAt"), date.plusDays(1).atStartOfDay()));
+            }
+            if (status != null) {
+                predicates.add(cb.equal(root.get("status"), status));
+            }
+            return cb.and(predicates.toArray(Predicate[]::new));
+        };
+        return appointments.findAll(filters, Sort.by("startAt", "id"));
     }
 
-    /** RN05 + RN06: cancela um agendamento existente e ativo, liberando o horário. */
+    @Transactional(readOnly = true)
+    public Appointment findById(Long id) {
+        return appointments.findById(id).orElseThrow(() -> notFound(id));
+    }
+
+    /**
+     * RN05 + RN06: cancela um agendamento existente e ativo, liberando o horário.
+     * A linha fica bloqueada até o commit: entre cancelamentos simultâneos do mesmo agendamento,
+     * só o primeiro encontra o status CONFIRMED; os demais recebem 409.
+     */
     @Transactional
     public Appointment cancel(Long id) {
-        Appointment appointment = findById(id);
+        Appointment appointment = appointments.findByIdForUpdate(id).orElseThrow(() -> notFound(id));
         appointment.cancel(now());
         return appointments.saveAndFlush(appointment);
     }
@@ -99,6 +129,10 @@ public class AppointmentService {
     /** "Agora" no fuso do estabelecimento, com precisão de segundos (a mesma exibida ao consumidor). */
     private LocalDateTime now() {
         return LocalDateTime.now(clock).truncatedTo(ChronoUnit.SECONDS);
+    }
+
+    private static NotFoundException notFound(Long id) {
+        return new NotFoundException("Agendamento " + id + " não encontrado.");
     }
 
     private static boolean isOverlapViolation(Throwable ex) {

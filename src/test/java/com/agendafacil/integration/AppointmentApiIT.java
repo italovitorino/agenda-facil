@@ -1,6 +1,8 @@
 package com.agendafacil.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -17,6 +19,8 @@ import com.agendafacil.support.DatabaseSupport;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -91,6 +95,19 @@ class AppointmentApiIT {
                 .andExpect(status().isBadRequest());
     }
 
+    /** O início é interpretado no fuso do estabelecimento: aceitar um fuso e ignorá-lo deslocaria o atendimento. */
+    @ParameterizedTest
+    @ValueSource(strings = {"2027-03-10T10:00:00Z", "2027-03-10T10:00:00-03:00"})
+    void startAtWithTimeZoneIsRejectedInsteadOfSilentlyShifted(String startAt) throws Exception {
+        mvc.perform(post("/appointments").contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_BODY.replace("2027-03-10T10:00:00", startAt)))
+                .andExpect(status().isBadRequest())
+                .andExpect(header().string("Content-Type", "application/problem+json"))
+                .andExpect(jsonPath("$.detail", containsString("sem fuso horário")));
+
+        assertThat(db.countAppointments()).isZero();
+    }
+
     @Test
     void unknownAppointmentReturns404ProblemDetail() throws Exception {
         mvc.perform(get("/appointments/999"))
@@ -99,6 +116,35 @@ class AppointmentApiIT {
                 .andExpect(jsonPath("$.detail").value("Agendamento 999 não encontrado."));
 
         mvc.perform(patch("/appointments/999/cancel")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void listsAppointmentsOrderedByStartTimeWithOptionalDateAndStatusFilters() throws Exception {
+        long afternoon = db.insertConfirmed(2, LocalDateTime.of(2027, 3, 10, 14, 0), LocalDateTime.of(2027, 3, 10, 15, 0));
+        long nextDay = db.insertConfirmed(1, LocalDateTime.of(2027, 3, 11, 9, 0), LocalDateTime.of(2027, 3, 11, 9, 30));
+        long morning = db.insertConfirmed(1, LocalDateTime.of(2027, 3, 10, 9, 0), LocalDateTime.of(2027, 3, 10, 9, 30));
+        db.cancel(morning);
+
+        mvc.perform(get("/appointments"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", contains((int) morning, (int) afternoon, (int) nextDay)));
+
+        mvc.perform(get("/appointments").param("date", "2027-03-10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", contains((int) morning, (int) afternoon)))
+                .andExpect(jsonPath("$[0].status").value("CANCELLED"))
+                .andExpect(jsonPath("$[1].serviceName").value("Corte e barba"));
+
+        mvc.perform(get("/appointments").param("date", "2027-03-10").param("status", "CONFIRMED"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", contains((int) afternoon)));
+
+        mvc.perform(get("/appointments").param("date", "2027-03-12"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+
+        mvc.perform(get("/appointments").param("status", "PENDENTE"))
+                .andExpect(status().isBadRequest());
     }
 
     @Test

@@ -1,10 +1,10 @@
-142:2026-12-08T14:48:46.677-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
-144:org.springframework.dao.QueryTimeoutException: StatementCallback; SQL [SELECT pg_sleep(5)]; ERROR: canceling statement due to user request
-286:Caused by: org.postgresql.util.PSQLException: ERROR: canceling statement due to user request
-302:[FI-4] latência injetada: 5 s | resposta 503 recebida em 2157 ms
-307:2026-12-08T14:48:46.934-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
-309:org.springframework.dao.DataAccessResourceFailureException: FI-1: conexão perdida durante a verificação de conflitos
-438:2026-12-08T14:48:47.016-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
-440:org.springframework.jdbc.CannotGetJdbcConnectionException: FI-2: conexão perdida antes do commit
-585:2026-12-08T14:48:47.107-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
-587:org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdida após o UPDATE, antes do commit
+144:2026-12-08T15:31:24.094-03:00 ERROR 20840 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+146:org.springframework.dao.QueryTimeoutException: JDBC exception executing SQL [ERROR: canceling statement due to user request] [select a1_0.start_at,a1_0.end_at from appointments a1_0 where a1_0.status='CONFIRMED' and a1_0.start_at<? and a1_0.end_at>? order by a1_0.start_at]; SQL [select a1_0.start_at,a1_0.end_at from appointments a1_0 where a1_0.status='CONFIRMED' and a1_0.start_at<? and a1_0.end_at>? order by a1_0.start_at]
+334:Caused by: org.postgresql.util.PSQLException: ERROR: canceling statement due to user request
+347:[FI-4] tabela bloqueada por outra transação | timeout configurado: 2 s | resposta 503 recebida em 2056 ms
+352:2026-12-08T15:31:24.257-03:00 ERROR 20840 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+354:org.springframework.dao.DataAccessResourceFailureException: FI-1: conexão perdida durante a verificação de conflitos
+483:2026-12-08T15:31:24.306-03:00 ERROR 20840 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+485:org.springframework.jdbc.CannotGetJdbcConnectionException: FI-2: conexão perdida antes do commit
+630:2026-12-08T15:31:24.374-03:00 ERROR 20840 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+632:org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdida após o UPDATE, antes do commit
