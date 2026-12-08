@@ -23,11 +23,11 @@
 [INFO] Compiling 23 source files with javac [debug parameters release 25] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ agenda-facil ---
-[INFO] Copying 3 resources from src\test\resources to target\test-classes
+[INFO] Copying 4 resources from src\test\resources to target\test-classes
 [INFO] 
 [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ agenda-facil ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 22 source files with javac [debug parameters release 25] to target\test-classes
+[INFO] Compiling 24 source files with javac [debug parameters release 25] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.6.1:test (default-test) @ agenda-facil ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -36,11 +36,11 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.agendafacil.appointment.AppointmentServiceTest
-[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.982 s -- in com.agendafacil.appointment.AppointmentServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.709 s -- in com.agendafacil.appointment.AppointmentServiceTest
 [INFO] Running com.agendafacil.appointment.SlotCalculatorTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.agendafacil.appointment.SlotCalculatorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.agendafacil.appointment.SlotCalculatorTest
 [INFO] Running com.agendafacil.appointment.TimeIntervalTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in com.agendafacil.appointment.TimeIntervalTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in com.agendafacil.appointment.TimeIntervalTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -60,13 +60,13 @@
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
-dez. 08, 2026 2:48:35 PM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
+dez. 08, 2026 3:31:14 PM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
 WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical issue during test discovery:
 
 (1) [WARNING] [cucumber] The classpath resource selector 'features' should not be used to select features in a package. Use the package selector with 'features' instead (via @Suite com.agendafacil.bdd.RunCucumberIT).
 [INFO] Running com.agendafacil.faultinjection.AvailabilityFaultInjectionIT
-14:48:35.426 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.agendafacil.faultinjection.AvailabilityFaultInjectionIT]: AvailabilityFaultInjectionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-14:48:35.572 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.faultinjection.AvailabilityFaultInjectionIT
+15:31:14.825 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.agendafacil.faultinjection.AvailabilityFaultInjectionIT]: AvailabilityFaultInjectionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:31:14.944 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.faultinjection.AvailabilityFaultInjectionIT
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -77,49 +77,49 @@ WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical is
 
  :: Spring Boot ::                (v4.2.0)
 
-2026-12-08T14:48:35.985-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.f.AvailabilityFaultInjectionIT       : Starting AvailabilityFaultInjectionIT using Java 25.0.3 with PID 24660 (started by Italo in C:\code\puc\agenda-facil)
-2026-12-08T14:48:35.988-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.f.AvailabilityFaultInjectionIT       : No active profile set, falling back to 1 default profile: "default"
-2026-12-08T14:48:36.909-03:00  INFO 24660 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-08T14:48:36.960-03:00  INFO 24660 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 40 ms. Found 2 JPA repository interfaces.
-2026-12-08T14:48:37.360-03:00  INFO 24660 --- [agenda-facil] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
-2026-12-08T14:48:37.364-03:00  INFO 24660 --- [agenda-facil] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
-2026-12-08T14:48:37.385-03:00  INFO 24660 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
-2026-12-08T14:48:37.652-03:00  INFO 24660 --- [agenda-facil] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
-2026-12-08T14:48:38.111-03:00  INFO 24660 --- [agenda-facil] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
-2026-12-08T14:48:38.113-03:00  INFO 24660 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
-2026-12-08T14:48:38.132-03:00  INFO 24660 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+2026-12-08T15:31:15.281-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.f.AvailabilityFaultInjectionIT       : Starting AvailabilityFaultInjectionIT using Java 25.0.3 with PID 20840 (started by Italo in C:\code\puc\agenda-facil)
+2026-12-08T15:31:15.284-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.f.AvailabilityFaultInjectionIT       : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T15:31:15.952-03:00  INFO 20840 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T15:31:15.996-03:00  INFO 20840 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 2 JPA repository interfaces.
+2026-12-08T15:31:16.306-03:00  INFO 20840 --- [agenda-facil] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-08T15:31:16.309-03:00  INFO 20840 --- [agenda-facil] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-08T15:31:16.333-03:00  INFO 20840 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-08T15:31:16.547-03:00  INFO 20840 --- [agenda-facil] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-08T15:31:16.817-03:00  INFO 20840 --- [agenda-facil] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+2026-12-08T15:31:16.818-03:00  INFO 20840 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-08T15:31:16.836-03:00  INFO 20840 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
   Server Version: 29.6.1
   API Version: 1.55
   Operating System: Docker Desktop
   Total Memory: 7783 MB
   Labels: 
     com.docker.desktop.address=npipe://\\.\pipe\docker_cli
-2026-12-08T14:48:38.226-03:00  INFO 24660 --- [agenda-facil] [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
-2026-12-08T14:48:38.474-03:00  INFO 24660 --- [agenda-facil] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 60049128014b60e6b1ebfadd735eb41be980ad1c396a0ec6e6957acd3022254a
-2026-12-08T14:48:38.871-03:00  INFO 24660 --- [agenda-facil] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.6441253S
-2026-12-08T14:48:38.879-03:00  INFO 24660 --- [agenda-facil] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
-2026-12-08T14:48:38.880-03:00  INFO 24660 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
-2026-12-08T14:48:38.881-03:00  INFO 24660 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
-2026-12-08T14:48:38.883-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
-2026-12-08T14:48:38.970-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: 901aba5c08c762595d02984b927cdbe078174dfef5d39bbd844905f2b58bb356
-2026-12-08T14:48:40.301-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT1.4182281S
-2026-12-08T14:48:40.302-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:54159/test?loggerLevel=OFF)
-2026-12-08T14:48:40.844-03:00  INFO 24660 --- [agenda-facil] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:54159/test?loggerLevel=OFF (PostgreSQL 17.12)
-2026-12-08T14:48:40.939-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
-2026-12-08T14:48:40.947-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.032s)
-2026-12-08T14:48:40.979-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
-2026-12-08T14:48:41.078-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
-2026-12-08T14:48:41.093-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
-2026-12-08T14:48:41.157-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed services"
-2026-12-08T14:48:41.191-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.043s)
-2026-12-08T14:48:41.337-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-08T14:48:41.393-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
-2026-12-08T14:48:41.773-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-08T14:48:41.800-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-08T14:48:41.820-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@78977b59
-2026-12-08T14:48:41.822-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-08T14:48:41.877-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:postgresql://localhost:54159/test?loggerLevel=OFF]
+2026-12-08T15:31:16.932-03:00  INFO 20840 --- [agenda-facil] [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-08T15:31:17.154-03:00  INFO 20840 --- [agenda-facil] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 2b8451709e2a79ab3a50b978993560600a58c2552c1c0c17f23380bed5f53a31
+2026-12-08T15:31:17.488-03:00  INFO 20840 --- [agenda-facil] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.5556202S
+2026-12-08T15:31:17.494-03:00  INFO 20840 --- [agenda-facil] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-08T15:31:17.494-03:00  INFO 20840 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-08T15:31:17.495-03:00  INFO 20840 --- [agenda-facil] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-08T15:31:17.495-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-08T15:31:17.565-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: 10e2ed6076fc3df6d27910685dd527b7e40c2d40ce655f386a8759e64aa3ad05
+2026-12-08T15:31:18.619-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT1.1241763S
+2026-12-08T15:31:18.621-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:63285/test?loggerLevel=OFF)
+2026-12-08T15:31:18.978-03:00  INFO 20840 --- [agenda-facil] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:63285/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-08T15:31:19.036-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T15:31:19.040-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.015s)
+2026-12-08T15:31:19.059-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T15:31:19.108-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T15:31:19.120-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-12-08T15:31:19.155-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed services"
+2026-12-08T15:31:19.173-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.024s)
+2026-12-08T15:31:19.279-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T15:31:19.335-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-08T15:31:19.604-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T15:31:19.629-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T15:31:19.646-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@11eb8842
+2026-12-08T15:31:19.648-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T15:31:19.693-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:63285/test?loggerLevel=OFF]
 	Database driver: PostgreSQL JDBC Driver
 	Database dialect: PostgreSQLDialect
 	Database version: 17.12
@@ -130,33 +130,45 @@ WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical is
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-08T14:48:42.612-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-08T14:48:42.658-03:00  INFO 24660 --- [agenda-facil] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-08T14:48:42.736-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-12-08T14:48:44.462-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-08T14:48:44.462-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-08T14:48:44.464-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-08T14:48:44.501-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.f.AvailabilityFaultInjectionIT       : Started AvailabilityFaultInjectionIT in 8.793 seconds (process running for 10.291)
-2026-12-08T14:48:44.506-03:00  WARN 24660 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-08T14:48:44.507-03:00  WARN 24660 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
-2026-12-08T14:48:46.677-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+2026-12-08T15:31:20.326-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T15:31:20.364-03:00  INFO 20840 --- [agenda-facil] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T15:31:20.437-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-08T15:31:21.809-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T15:31:21.810-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T15:31:21.812-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T15:31:21.841-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.f.AvailabilityFaultInjectionIT       : Started AvailabilityFaultInjectionIT in 6.797 seconds (process running for 7.973)
+2026-12-08T15:31:21.843-03:00  WARN 20840 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-08T15:31:21.844-03:00  WARN 20840 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-08T15:31:24.086-03:00  WARN 20840 --- [agenda-facil] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 57014
+2026-12-08T15:31:24.087-03:00  WARN 20840 --- [agenda-facil] [           main] org.hibernate.orm.jdbc.error             : ERROR: canceling statement due to user request
+2026-12-08T15:31:24.094-03:00 ERROR 20840 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
 
-org.springframework.dao.QueryTimeoutException: StatementCallback; SQL [SELECT pg_sleep(5)]; ERROR: canceling statement due to user request
-	at org.springframework.jdbc.support.SQLStateSQLExceptionTranslator.doTranslate(SQLStateSQLExceptionTranslator.java:150) ~[spring-jdbc-7.1.0.jar:7.1.0]
-	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:102) ~[spring-jdbc-7.1.0.jar:7.1.0]
-	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:111) ~[spring-jdbc-7.1.0.jar:7.1.0]
-	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1550) ~[spring-jdbc-7.1.0.jar:7.1.0]
-	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:427) ~[spring-jdbc-7.1.0.jar:7.1.0]
-	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:461) ~[spring-jdbc-7.1.0.jar:7.1.0]
-	at com.agendafacil.faultinjection.AvailabilityFaultInjectionIT.lambda$slowDatabaseIsCutByTransactionTimeout$0(AvailabilityFaultInjectionIT.java:51) ~[test-classes/:na]
-	at org.mockito.internal.stubbing.StubbedInvocationMatcher.answer(StubbedInvocationMatcher.java:42) ~[mockito-core-5.24.0.jar:na]
-	at org.mockito.internal.handler.MockHandlerImpl.handle(MockHandlerImpl.java:103) ~[mockito-core-5.24.0.jar:na]
+org.springframework.dao.QueryTimeoutException: JDBC exception executing SQL [ERROR: canceling statement due to user request] [select a1_0.start_at,a1_0.end_at from appointments a1_0 where a1_0.status='CONFIRMED' and a1_0.start_at<? and a1_0.end_at>? order by a1_0.start_at]; SQL [select a1_0.start_at,a1_0.end_at from appointments a1_0 where a1_0.status='CONFIRMED' and a1_0.start_at<? and a1_0.end_at>? order by a1_0.start_at]
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:157) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:129) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.translateExceptionIfPossible(HibernateExceptionTranslator.java:107) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:223) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:581) ~[spring-orm-7.1.0.jar:7.1.0]
+	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:353) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:157) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:137) ~[spring-data-jpa-4.2.0.jar:4.2.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:219) ~[spring-aop-7.1.0.jar:7.1.0]
+	at jdk.proxy2/jdk.proxy2.$Proxy200.findConfirmedIntervalsOverlapping(Unknown Source) ~[na:na]
+	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:735) ~[na:na]
+	at org.mockito.internal.util.reflection.InstrumentationMemberAccessor$Dispatcher$ByteBuddy$hMk9evqK.invokeWithArguments(Unknown Source) ~[na:na]
+	at org.mockito.internal.util.reflection.InstrumentationMemberAccessor.invoke(InstrumentationMemberAccessor.java:265) ~[mockito-core-5.24.0.jar:na]
+	at org.mockito.internal.util.reflection.ModuleMemberAccessor.invoke(ModuleMemberAccessor.java:55) ~[mockito-core-5.24.0.jar:na]
+	at org.mockito.internal.stubbing.defaultanswers.ForwardsInvocations.answer(ForwardsInvocations.java:48) ~[mockito-core-5.24.0.jar:na]
+	at org.mockito.internal.handler.MockHandlerImpl.handle(MockHandlerImpl.java:111) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.handler.NullResultGuardian.handle(NullResultGuardian.java:29) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.handler.InvocationNotifierHandler.handle(InvocationNotifierHandler.java:34) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:84) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:58) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor$DispatcherDefaultingToRealMethod.interceptAbstract(MockMethodInterceptor.java:163) ~[mockito-core-5.24.0.jar:na]
-	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$h0bKCjNf.findConfirmedIntervalsOverlapping(Unknown Source) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$Ie2C3AuZ.findConfirmedIntervalsOverlapping(Unknown Source) ~[classes/:na]
 	at com.agendafacil.appointment.AvailabilityService.findAvailableSlots(AvailabilityService.java:46) ~[classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
@@ -169,7 +181,7 @@ org.springframework.dao.QueryTimeoutException: StatementCallback; SQL [SELECT pg
 	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
 	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738) ~[spring-aop-7.1.0.jar:7.1.0]
 	at com.agendafacil.appointment.AvailabilityService$$SpringCGLIB$$0.findAvailableSlots(<generated>) ~[classes/:na]
-	at com.agendafacil.appointment.AppointmentController.availability(AppointmentController.java:81) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentController.availability(AppointmentController.java:94) ~[classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar:7.1.0]
@@ -201,7 +213,7 @@ org.springframework.dao.QueryTimeoutException: StatementCallback; SQL [SELECT pg
 	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160) ~[spring-test-7.1.0.jar:7.1.0]
 	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127) ~[spring-test-7.1.0.jar:7.1.0]
 	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199) ~[spring-test-7.1.0.jar:7.1.0]
-	at com.agendafacil.faultinjection.AvailabilityFaultInjectionIT.slowDatabaseIsCutByTransactionTimeout(AvailabilityFaultInjectionIT.java:56) ~[test-classes/:na]
+	at com.agendafacil.faultinjection.AvailabilityFaultInjectionIT.blockedOccupiedSlotsQueryIsCutByTransactionTimeout(AvailabilityFaultInjectionIT.java:98) ~[test-classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
 	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700) ~[junit-platform-commons-6.1.3.jar:6.1.3]
@@ -283,31 +295,64 @@ org.springframework.dao.QueryTimeoutException: StatementCallback; SQL [SELECT pg
 	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190) ~[surefire-booter-3.6.1.jar:3.6.1]
 	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
+Caused by: org.hibernate.QueryTimeoutException: JDBC exception executing SQL [ERROR: canceling statement due to user request] [select a1_0.start_at,a1_0.end_at from appointments a1_0 where a1_0.status='CONFIRMED' and a1_0.start_at<? and a1_0.end_at>? order by a1_0.start_at]
+	at org.hibernate.dialect.PostgreSQLDialect.lambda$buildSQLExceptionConversionDelegate$0(PostgreSQLDialect.java:1115) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:292) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:188) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:422) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:349) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:143) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:148) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:502) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:429) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:379) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.hibernate.query.Query.getResultList(Query.java:121) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:138) ~[spring-data-jpa-4.2.0.jar:4.2.0]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:97) ~[spring-data-jpa-4.2.0.jar:4.2.0]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:166) ~[spring-data-jpa-4.2.0.jar:4.2.0]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:156) ~[spring-data-jpa-4.2.0.jar:4.2.0]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169) ~[spring-data-commons-4.2.0.jar:4.2.0]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158) ~[spring-data-commons-4.2.0.jar:4.2.0]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:167) ~[spring-data-commons-4.2.0.jar:4.2.0]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146) ~[spring-data-commons-4.2.0.jar:4.2.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69) ~[spring-data-commons-4.2.0.jar:4.2.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135) ~[spring-tx-7.1.0.jar:7.1.0]
+	... 143 common frames omitted
 Caused by: org.postgresql.util.PSQLException: ERROR: canceling statement due to user request
 	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993) ~[postgresql-42.7.14.jar:42.7.14]
 	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656) ~[postgresql-42.7.14.jar:42.7.14]
 	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446) ~[postgresql-42.7.14.jar:42.7.14]
 	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533) ~[postgresql-42.7.14.jar:42.7.14]
 	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449) ~[postgresql-42.7.14.jar:42.7.14]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371) ~[postgresql-42.7.14.jar:42.7.14]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356) ~[postgresql-42.7.14.jar:42.7.14]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332) ~[postgresql-42.7.14.jar:42.7.14]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327) ~[postgresql-42.7.14.jar:42.7.14]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-7.1.0.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-7.1.0.jar:na]
-	at org.springframework.jdbc.core.JdbcTemplate$1ExecuteStatementCallback.doInStatement(JdbcTemplate.java:452) ~[spring-jdbc-7.1.0.jar:7.1.0]
-	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:412) ~[spring-jdbc-7.1.0.jar:7.1.0]
-	... 136 common frames omitted
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197) ~[postgresql-42.7.14.jar:42.7.14]
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140) ~[postgresql-42.7.14.jar:42.7.14]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52) ~[HikariCP-7.1.0.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java) ~[HikariCP-7.1.0.jar:na]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:269) ~[hibernate-core-7.4.15.Final.jar:7.4.15.Final]
+	... 173 common frames omitted
 
-[FI-4] latência injetada: 5 s | resposta 503 recebida em 2157 ms
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.57 s -- in com.agendafacil.faultinjection.AvailabilityFaultInjectionIT
+[FI-4] tabela bloqueada por outra transação | timeout configurado: 2 s | resposta 503 recebida em 2056 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.478 s -- in com.agendafacil.faultinjection.AvailabilityFaultInjectionIT
 [INFO] Running com.agendafacil.faultinjection.BookingFaultInjectionIT
-2026-12-08T14:48:46.838-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.faultinjection.BookingFaultInjectionIT]: BookingFaultInjectionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:46.848-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.faultinjection.BookingFaultInjectionIT
-2026-12-08T14:48:46.934-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+2026-12-08T15:31:24.168-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.faultinjection.BookingFaultInjectionIT]: BookingFaultInjectionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:24.175-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.faultinjection.BookingFaultInjectionIT
+2026-12-08T15:31:24.257-03:00 ERROR 20840 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
 
 org.springframework.dao.DataAccessResourceFailureException: FI-1: conexão perdida durante a verificação de conflitos
-	at com.agendafacil.appointment.AppointmentService.book(AppointmentService.java:67) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentService.book(AppointmentService.java:74) ~[classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
 	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359) ~[spring-aop-7.1.0.jar:7.1.0]
@@ -319,7 +364,7 @@ org.springframework.dao.DataAccessResourceFailureException: FI-1: conexão perdi
 	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
 	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738) ~[spring-aop-7.1.0.jar:7.1.0]
 	at com.agendafacil.appointment.AppointmentService$$SpringCGLIB$$0.book(<generated>) ~[classes/:na]
-	at com.agendafacil.appointment.AppointmentController.create(AppointmentController.java:49) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentController.create(AppointmentController.java:50) ~[classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar:7.1.0]
@@ -435,7 +480,7 @@ org.springframework.dao.DataAccessResourceFailureException: FI-1: conexão perdi
 	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
 
-2026-12-08T14:48:47.016-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+2026-12-08T15:31:24.306-03:00 ERROR 20840 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
 
 org.springframework.jdbc.CannotGetJdbcConnectionException: FI-2: conexão perdida antes do commit
 	at com.agendafacil.faultinjection.BookingFaultInjectionIT.lambda$failureAfterInsertIsRolledBackAndSlotRemainsBookable$0(BookingFaultInjectionIT.java:87) ~[test-classes/:na]
@@ -446,9 +491,9 @@ org.springframework.jdbc.CannotGetJdbcConnectionException: FI-2: conexão perdid
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:84) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:58) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor$DispatcherDefaultingToRealMethod.interceptAbstract(MockMethodInterceptor.java:163) ~[mockito-core-5.24.0.jar:na]
-	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$h0bKCjNf.saveAndFlush(Unknown Source) ~[classes/:na]
-	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$h0bKCjNf.saveAndFlush(Unknown Source) ~[classes/:na]
-	at com.agendafacil.appointment.AppointmentService.book(AppointmentService.java:74) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$Ie2C3AuZ.saveAndFlush(Unknown Source) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$Ie2C3AuZ.saveAndFlush(Unknown Source) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentService.book(AppointmentService.java:81) ~[classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
 	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359) ~[spring-aop-7.1.0.jar:7.1.0]
@@ -460,7 +505,7 @@ org.springframework.jdbc.CannotGetJdbcConnectionException: FI-2: conexão perdid
 	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
 	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738) ~[spring-aop-7.1.0.jar:7.1.0]
 	at com.agendafacil.appointment.AppointmentService$$SpringCGLIB$$0.book(<generated>) ~[classes/:na]
-	at com.agendafacil.appointment.AppointmentController.create(AppointmentController.java:49) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentController.create(AppointmentController.java:50) ~[classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar:7.1.0]
@@ -578,11 +623,11 @@ org.springframework.jdbc.CannotGetJdbcConnectionException: FI-2: conexão perdid
 Caused by: java.sql.SQLException: connection refused
 	... 137 common frames omitted
 
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.219 s -- in com.agendafacil.faultinjection.BookingFaultInjectionIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.161 s -- in com.agendafacil.faultinjection.BookingFaultInjectionIT
 [INFO] Running com.agendafacil.faultinjection.CancellationFaultInjectionIT
-2026-12-08T14:48:47.060-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.faultinjection.CancellationFaultInjectionIT]: CancellationFaultInjectionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:47.068-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.faultinjection.CancellationFaultInjectionIT
-2026-12-08T14:48:47.107-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+2026-12-08T15:31:24.329-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.faultinjection.CancellationFaultInjectionIT]: CancellationFaultInjectionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:24.336-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.faultinjection.CancellationFaultInjectionIT
+2026-12-08T15:31:24.374-03:00 ERROR 20840 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
 
 org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdida após o UPDATE, antes do commit
 	at com.agendafacil.faultinjection.CancellationFaultInjectionIT.lambda$failureAfterStatusUpdateKeepsAppointmentActive$0(CancellationFaultInjectionIT.java:61) ~[test-classes/:na]
@@ -593,9 +638,9 @@ org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdi
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:84) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:58) ~[mockito-core-5.24.0.jar:na]
 	at org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor$DispatcherDefaultingToRealMethod.interceptAbstract(MockMethodInterceptor.java:163) ~[mockito-core-5.24.0.jar:na]
-	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$h0bKCjNf.saveAndFlush(Unknown Source) ~[classes/:na]
-	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$h0bKCjNf.saveAndFlush(Unknown Source) ~[classes/:na]
-	at com.agendafacil.appointment.AppointmentService.cancel(AppointmentService.java:96) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$Ie2C3AuZ.saveAndFlush(Unknown Source) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentRepository$MockitoMock$Ie2C3AuZ.saveAndFlush(Unknown Source) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentService.cancel(AppointmentService.java:126) ~[classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
 	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359) ~[spring-aop-7.1.0.jar:7.1.0]
@@ -607,7 +652,7 @@ org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdi
 	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
 	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738) ~[spring-aop-7.1.0.jar:7.1.0]
 	at com.agendafacil.appointment.AppointmentService$$SpringCGLIB$$0.cancel(<generated>) ~[classes/:na]
-	at com.agendafacil.appointment.AppointmentController.cancel(AppointmentController.java:70) ~[classes/:na]
+	at com.agendafacil.appointment.AppointmentController.cancel(AppointmentController.java:83) ~[classes/:na]
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar:7.1.0]
@@ -722,10 +767,10 @@ org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdi
 	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
 
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.agendafacil.faultinjection.CancellationFaultInjectionIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.agendafacil.faultinjection.CancellationFaultInjectionIT
 [INFO] Running com.agendafacil.integration.AppointmentApiIT
-2026-12-08T14:48:47.143-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.integration.AppointmentApiIT]: AppointmentApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:47.155-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.integration.AppointmentApiIT
+2026-12-08T15:31:24.406-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.integration.AppointmentApiIT]: AppointmentApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:24.413-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.integration.AppointmentApiIT
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -736,29 +781,29 @@ org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdi
 
  :: Spring Boot ::                (v4.2.0)
 
-2026-12-08T14:48:47.182-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.integration.AppointmentApiIT         : Starting AppointmentApiIT using Java 25.0.3 with PID 24660 (started by Italo in C:\code\puc\agenda-facil)
-2026-12-08T14:48:47.183-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.integration.AppointmentApiIT         : No active profile set, falling back to 1 default profile: "default"
-2026-12-08T14:48:47.397-03:00  INFO 24660 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-08T14:48:47.406-03:00  INFO 24660 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 2 JPA repository interfaces.
-2026-12-08T14:48:47.443-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
-2026-12-08T14:48:47.549-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: 79c05e280c9663cdaef4db0bc9a2d8146dfab1c6a921e50df5604532e8061fa1
-2026-12-08T14:48:48.642-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT1.1992384S
-2026-12-08T14:48:48.643-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:54173/test?loggerLevel=OFF)
-2026-12-08T14:48:48.784-03:00  INFO 24660 --- [agenda-facil] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:54173/test?loggerLevel=OFF (PostgreSQL 17.12)
-2026-12-08T14:48:48.815-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
-2026-12-08T14:48:48.818-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.009s)
-2026-12-08T14:48:48.837-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
-2026-12-08T14:48:48.886-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
-2026-12-08T14:48:48.897-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
-2026-12-08T14:48:48.963-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed services"
-2026-12-08T14:48:48.993-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.044s)
-2026-12-08T14:48:49.047-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-08T14:48:49.075-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-08T14:48:49.076-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
-2026-12-08T14:48:49.098-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@5b71f335
-2026-12-08T14:48:49.099-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
-2026-12-08T14:48:49.111-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:postgresql://localhost:54173/test?loggerLevel=OFF]
+2026-12-08T15:31:24.428-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.integration.AppointmentApiIT         : Starting AppointmentApiIT using Java 25.0.3 with PID 20840 (started by Italo in C:\code\puc\agenda-facil)
+2026-12-08T15:31:24.428-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.integration.AppointmentApiIT         : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T15:31:24.649-03:00  INFO 20840 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T15:31:24.661-03:00  INFO 20840 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 10 ms. Found 2 JPA repository interfaces.
+2026-12-08T15:31:24.704-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-08T15:31:24.814-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: d219f08f7f34521a5394b011de54c12720d39ff3b916c6f99bc6b2f048cc9205
+2026-12-08T15:31:25.894-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT1.1896771S
+2026-12-08T15:31:25.894-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:63299/test?loggerLevel=OFF)
+2026-12-08T15:31:26.014-03:00  INFO 20840 --- [agenda-facil] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:63299/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-08T15:31:26.031-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T15:31:26.032-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.004s)
+2026-12-08T15:31:26.041-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T15:31:26.067-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T15:31:26.072-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-12-08T15:31:26.095-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed services"
+2026-12-08T15:31:26.106-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.017s)
+2026-12-08T15:31:26.120-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T15:31:26.136-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T15:31:26.137-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-08T15:31:26.146-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@7c671bcb
+2026-12-08T15:31:26.146-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-08T15:31:26.153-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:63299/test?loggerLevel=OFF]
 	Database driver: PostgreSQL JDBC Driver
 	Database dialect: PostgreSQLDialect
 	Database version: 17.12
@@ -769,19 +814,19 @@ org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdi
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-08T14:48:49.151-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-08T14:48:49.172-03:00  INFO 24660 --- [agenda-facil] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-08T14:48:49.383-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-08T14:48:49.384-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-08T14:48:49.386-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
-2026-12-08T14:48:49.402-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.integration.AppointmentApiIT         : Started AppointmentApiIT in 2.241 seconds (process running for 15.191)
-2026-12-08T14:48:49.403-03:00  WARN 24660 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-08T14:48:49.404-03:00  WARN 24660 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
-2026-12-08T14:48:49.842-03:00  INFO 24660 --- [agenda-facil] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 224 ms
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.753 s -- in com.agendafacil.integration.AppointmentApiIT
+2026-12-08T15:31:26.178-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T15:31:26.193-03:00  INFO 20840 --- [agenda-facil] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T15:31:26.321-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T15:31:26.321-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T15:31:26.322-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T15:31:26.327-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.integration.AppointmentApiIT         : Started AppointmentApiIT in 1.911 seconds (process running for 12.459)
+2026-12-08T15:31:26.328-03:00  WARN 20840 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-08T15:31:26.328-03:00  WARN 20840 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-08T15:31:26.736-03:00  INFO 20840 --- [agenda-facil] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 141 ms
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.382 s -- in com.agendafacil.integration.AppointmentApiIT
 [INFO] Running com.agendafacil.integration.ConcurrentBookingIT
-2026-12-08T14:48:49.898-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.integration.ConcurrentBookingIT]: ConcurrentBookingIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:49.902-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.integration.ConcurrentBookingIT
+2026-12-08T15:31:26.790-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.integration.ConcurrentBookingIT]: ConcurrentBookingIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:26.796-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.integration.ConcurrentBookingIT
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -792,33 +837,33 @@ org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdi
 
  :: Spring Boot ::                (v4.2.0)
 
-2026-12-08T14:48:49.939-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.integration.ConcurrentBookingIT      : Starting ConcurrentBookingIT using Java 25.0.3 with PID 24660 (started by Italo in C:\code\puc\agenda-facil)
-2026-12-08T14:48:49.939-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.integration.ConcurrentBookingIT      : No active profile set, falling back to 1 default profile: "default"
-2026-12-08T14:48:50.151-03:00  INFO 24660 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-08T14:48:50.168-03:00  INFO 24660 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 2 JPA repository interfaces.
-2026-12-08T14:48:50.316-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
-2026-12-08T14:48:50.329-03:00  INFO 24660 --- [agenda-facil] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-12-08T14:48:50.330-03:00  INFO 24660 --- [agenda-facil] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-12-08T14:48:50.389-03:00  INFO 24660 --- [agenda-facil] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 449 ms
-2026-12-08T14:48:50.424-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
-2026-12-08T14:48:50.507-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: fbdb4c33293cde67b45f2892032e466493d5fb61851bfe409894c70592c48165
-2026-12-08T14:48:51.825-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT1.4006574S
-2026-12-08T14:48:51.825-03:00  INFO 24660 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:54187/test?loggerLevel=OFF)
-2026-12-08T14:48:51.928-03:00  INFO 24660 --- [agenda-facil] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:54187/test?loggerLevel=OFF (PostgreSQL 17.12)
-2026-12-08T14:48:51.946-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
-2026-12-08T14:48:51.948-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.006s)
-2026-12-08T14:48:51.961-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
-2026-12-08T14:48:51.989-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
-2026-12-08T14:48:51.994-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
-2026-12-08T14:48:52.021-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed services"
-2026-12-08T14:48:52.035-03:00  INFO 24660 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.021s)
-2026-12-08T14:48:52.049-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-08T14:48:52.063-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-08T14:48:52.063-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
-2026-12-08T14:48:52.074-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@399655ce
-2026-12-08T14:48:52.081-03:00  INFO 24660 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
-2026-12-08T14:48:52.090-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [jdbc:postgresql://localhost:54187/test?loggerLevel=OFF]
+2026-12-08T15:31:26.820-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.integration.ConcurrentBookingIT      : Starting ConcurrentBookingIT using Java 25.0.3 with PID 20840 (started by Italo in C:\code\puc\agenda-facil)
+2026-12-08T15:31:26.821-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.integration.ConcurrentBookingIT      : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T15:31:26.953-03:00  INFO 20840 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T15:31:26.961-03:00  INFO 20840 --- [agenda-facil] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 2 JPA repository interfaces.
+2026-12-08T15:31:27.073-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-08T15:31:27.084-03:00  INFO 20840 --- [agenda-facil] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-08T15:31:27.084-03:00  INFO 20840 --- [agenda-facil] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-08T15:31:27.130-03:00  INFO 20840 --- [agenda-facil] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 308 ms
+2026-12-08T15:31:27.159-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-08T15:31:27.264-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: d33339d3bc80ee91bc181b1a72ecf812f3f69cfa25f3cd74593efa2be1c51640
+2026-12-08T15:31:28.446-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT1.2866436S
+2026-12-08T15:31:28.446-03:00  INFO 20840 --- [agenda-facil] [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:63312/test?loggerLevel=OFF)
+2026-12-08T15:31:28.548-03:00  INFO 20840 --- [agenda-facil] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:63312/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-08T15:31:28.564-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T15:31:28.565-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.004s)
+2026-12-08T15:31:28.575-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T15:31:28.600-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T15:31:28.606-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-12-08T15:31:28.632-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed services"
+2026-12-08T15:31:28.649-03:00  INFO 20840 --- [agenda-facil] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.022s)
+2026-12-08T15:31:28.660-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T15:31:28.673-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T15:31:28.674-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-08T15:31:28.684-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@27f9b652
+2026-12-08T15:31:28.685-03:00  INFO 20840 --- [agenda-facil] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-08T15:31:28.692-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:63312/test?loggerLevel=OFF]
 	Database driver: PostgreSQL JDBC Driver
 	Database dialect: PostgreSQLDialect
 	Database version: 17.12
@@ -829,23 +874,27 @@ org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdi
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-08T14:48:52.114-03:00  INFO 24660 --- [agenda-facil] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-08T14:48:52.130-03:00  INFO 24660 --- [agenda-facil] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-08T14:48:52.267-03:00  INFO 24660 --- [agenda-facil] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 54193 (http) with context path '/'
-2026-12-08T14:48:52.270-03:00  INFO 24660 --- [agenda-facil] [           main] c.a.integration.ConcurrentBookingIT      : Started ConcurrentBookingIT in 2.355 seconds (process running for 18.06)
-2026-12-08T14:48:52.270-03:00  WARN 24660 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-08T14:48:52.270-03:00  WARN 24660 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
-2026-12-08T14:48:52.480-03:00  INFO 24660 --- [agenda-facil] [o-auto-1-exec-7] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-08T14:48:52.480-03:00  INFO 24660 --- [agenda-facil] [o-auto-1-exec-7] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-12-08T14:48:52.482-03:00  INFO 24660 --- [agenda-facil] [o-auto-1-exec-7] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.923 s -- in com.agendafacil.integration.ConcurrentBookingIT
+2026-12-08T15:31:28.714-03:00  INFO 20840 --- [agenda-facil] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T15:31:28.730-03:00  INFO 20840 --- [agenda-facil] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T15:31:28.874-03:00  INFO 20840 --- [agenda-facil] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 63318 (http) with context path '/'
+2026-12-08T15:31:28.878-03:00  INFO 20840 --- [agenda-facil] [           main] c.a.integration.ConcurrentBookingIT      : Started ConcurrentBookingIT in 2.077 seconds (process running for 15.01)
+2026-12-08T15:31:28.879-03:00  WARN 20840 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-08T15:31:28.880-03:00  WARN 20840 --- [agenda-facil] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-08T15:31:29.046-03:00  INFO 20840 --- [agenda-facil] [-auto-1-exec-14] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-08T15:31:29.047-03:00  INFO 20840 --- [agenda-facil] [-auto-1-exec-14] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-08T15:31:29.047-03:00  INFO 20840 --- [agenda-facil] [-auto-1-exec-14] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.272 s -- in com.agendafacil.integration.ConcurrentBookingIT
+[INFO] Running com.agendafacil.integration.ConcurrentCancellationIT
+2026-12-08T15:31:30.063-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.integration.ConcurrentCancellationIT]: ConcurrentCancellationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:30.067-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.integration.ConcurrentCancellationIT
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.746 s -- in com.agendafacil.integration.ConcurrentCancellationIT
 [INFO] Running com.agendafacil.integration.OverlapConstraintIT
-2026-12-08T14:48:53.823-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.integration.OverlapConstraintIT]: OverlapConstraintIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:53.832-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.integration.OverlapConstraintIT
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.agendafacil.integration.OverlapConstraintIT
+2026-12-08T15:31:30.809-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.integration.OverlapConstraintIT]: OverlapConstraintIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:30.813-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.integration.OverlapConstraintIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.agendafacil.integration.OverlapConstraintIT
 [INFO] Running com.agendafacil.bdd.RunCucumberIT
-2026-12-08T14:48:54.038-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.050-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:30.968-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:30.975-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @sucesso @RN07
 Cenário: Agendamento confirmado com sucesso                                                        # classpath:features/agendamento.feature:16
@@ -859,8 +908,8 @@ Cenário: Agendamento confirmado com sucesso                                    
   ✔ Então o agendamento deve ser confirmado                                                        # com.agendafacil.bdd.AgendamentoSteps.appointmentConfirmed()
   ✔ E o atendimento deve terminar às "11:00"                                                       # com.agendafacil.bdd.AgendamentoSteps.endsAt(java.lang.String)
   ✔ E o agendamento deve estar registrado no sistema                                               # com.agendafacil.bdd.AgendamentoSteps.appointmentPersisted()
-2026-12-08T14:48:54.307-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.314-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.182-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.188-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @falha @RN04
 Cenário: Impedir agendamento em horário ocupado, considerando a duração do serviço                  # classpath:features/agendamento.feature:24
@@ -874,8 +923,8 @@ Cenário: Impedir agendamento em horário ocupado, considerando a duração do s
   ✔ Então a solicitação deve ser rejeitada com status 409                                           # com.agendafacil.bdd.CommonSteps.rejectedWithStatus(int)
   ✔ E a resposta deve conter a mensagem "não está disponível"                                       # com.agendafacil.bdd.CommonSteps.responseContainsMessage(java.lang.String)
   ✔ E deve existir apenas 1 agendamento ativo                                                       # com.agendafacil.bdd.CommonSteps.activeAppointments(int)
-2026-12-08T14:48:54.399-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.406-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.243-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.245-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @RN04
 Esquema do Cenário: Limites de sobreposição com um atendimento das 10:00 às 11:00 (termina exatamente quando o outro começa) # classpath:features/agendamento.feature:39
@@ -887,8 +936,8 @@ Esquema do Cenário: Limites de sobreposição com um atendimento das 10:00 às 
   ✔ Dado que existe um agendamento ativo de "Corte e barba" para "10/03/2027" às "10:00"                                     # com.agendafacil.bdd.CommonSteps.existingConfirmedAppointment(java.lang.String,java.lang.String,java.lang.String)
   ✔ Quando o cliente "João Souza" solicita o serviço "Corte de cabelo" para "10/03/2027" às "09:30"                          # com.agendafacil.bdd.AgendamentoSteps.clientRequests(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
   ✔ Então a resposta deve ter status 201                                                                                     # com.agendafacil.bdd.CommonSteps.responseStatus(int)
-2026-12-08T14:48:54.472-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.476-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.289-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.292-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @RN04
 Esquema do Cenário: Limites de sobreposição com um atendimento das 10:00 às 11:00 (invade 1 minuto do início) # classpath:features/agendamento.feature:40
@@ -900,8 +949,8 @@ Esquema do Cenário: Limites de sobreposição com um atendimento das 10:00 às 
   ✔ Dado que existe um agendamento ativo de "Corte e barba" para "10/03/2027" às "10:00"                      # com.agendafacil.bdd.CommonSteps.existingConfirmedAppointment(java.lang.String,java.lang.String,java.lang.String)
   ✔ Quando o cliente "João Souza" solicita o serviço "Corte e barba" para "10/03/2027" às "09:01"             # com.agendafacil.bdd.AgendamentoSteps.clientRequests(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
   ✔ Então a resposta deve ter status 409                                                                      # com.agendafacil.bdd.CommonSteps.responseStatus(int)
-2026-12-08T14:48:54.539-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.542-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.327-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.329-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @RN04
 Esquema do Cenário: Limites de sobreposição com um atendimento das 10:00 às 11:00 (começa 1 minuto antes do fim) # classpath:features/agendamento.feature:41
@@ -913,8 +962,8 @@ Esquema do Cenário: Limites de sobreposição com um atendimento das 10:00 às 
   ✔ Dado que existe um agendamento ativo de "Corte e barba" para "10/03/2027" às "10:00"                         # com.agendafacil.bdd.CommonSteps.existingConfirmedAppointment(java.lang.String,java.lang.String,java.lang.String)
   ✔ Quando o cliente "João Souza" solicita o serviço "Corte de cabelo" para "10/03/2027" às "10:59"              # com.agendafacil.bdd.AgendamentoSteps.clientRequests(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
   ✔ Então a resposta deve ter status 409                                                                         # com.agendafacil.bdd.CommonSteps.responseStatus(int)
-2026-12-08T14:48:54.603-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.606-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.364-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.369-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @RN04
 Esquema do Cenário: Limites de sobreposição com um atendimento das 10:00 às 11:00 (começa exatamente quando o outro termina) # classpath:features/agendamento.feature:42
@@ -926,8 +975,8 @@ Esquema do Cenário: Limites de sobreposição com um atendimento das 10:00 às 
   ✔ Dado que existe um agendamento ativo de "Corte e barba" para "10/03/2027" às "10:00"                                     # com.agendafacil.bdd.CommonSteps.existingConfirmedAppointment(java.lang.String,java.lang.String,java.lang.String)
   ✔ Quando o cliente "João Souza" solicita o serviço "Corte de cabelo" para "10/03/2027" às "11:00"                          # com.agendafacil.bdd.AgendamentoSteps.clientRequests(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
   ✔ Então a resposta deve ter status 201                                                                                     # com.agendafacil.bdd.CommonSteps.responseStatus(int)
-2026-12-08T14:48:54.659-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.662-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.407-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.409-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @falha
 Esquema do Cenário: Rejeitar solicitação que viola a regra RN01                                                                # classpath:features/agendamento.feature:53
@@ -940,8 +989,8 @@ Esquema do Cenário: Rejeitar solicitação que viola a regra RN01              
   ✔ Então a solicitação deve ser rejeitada com status 400                                                                      # com.agendafacil.bdd.CommonSteps.rejectedWithStatus(int)
   ✔ E a resposta deve conter a mensagem "nome do cliente é obrigatório"                                                        # com.agendafacil.bdd.CommonSteps.responseContainsMessage(java.lang.String)
   ✔ E nenhum agendamento deve ter sido registrado                                                                              # com.agendafacil.bdd.CommonSteps.nothingPersisted()
-2026-12-08T14:48:54.700-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.703-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.438-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.441-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @falha
 Esquema do Cenário: Rejeitar solicitação que viola a regra RN01                                                         # classpath:features/agendamento.feature:54
@@ -954,8 +1003,8 @@ Esquema do Cenário: Rejeitar solicitação que viola a regra RN01              
   ✔ Então a solicitação deve ser rejeitada com status 400                                                               # com.agendafacil.bdd.CommonSteps.rejectedWithStatus(int)
   ✔ E a resposta deve conter a mensagem "contato do cliente é obrigatório"                                              # com.agendafacil.bdd.CommonSteps.responseContainsMessage(java.lang.String)
   ✔ E nenhum agendamento deve ter sido registrado                                                                       # com.agendafacil.bdd.CommonSteps.nothingPersisted()
-2026-12-08T14:48:54.749-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.752-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.471-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.476-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @falha
 Esquema do Cenário: Rejeitar solicitação que viola a regra RN02                                                                 # classpath:features/agendamento.feature:55
@@ -968,8 +1017,8 @@ Esquema do Cenário: Rejeitar solicitação que viola a regra RN02              
   ✔ Então a solicitação deve ser rejeitada com status 422                                                                       # com.agendafacil.bdd.CommonSteps.rejectedWithStatus(int)
   ✔ E a resposta deve conter a mensagem "não está cadastrado"                                                                   # com.agendafacil.bdd.CommonSteps.responseContainsMessage(java.lang.String)
   ✔ E nenhum agendamento deve ter sido registrado                                                                               # com.agendafacil.bdd.CommonSteps.nothingPersisted()
-2026-12-08T14:48:54.789-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.792-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.508-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.510-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @falha
 Esquema do Cenário: Rejeitar solicitação que viola a regra RN03                                                                        # classpath:features/agendamento.feature:56
@@ -982,8 +1031,8 @@ Esquema do Cenário: Rejeitar solicitação que viola a regra RN03              
   ✔ Então a solicitação deve ser rejeitada com status 422                                                                              # com.agendafacil.bdd.CommonSteps.rejectedWithStatus(int)
   ✔ E a resposta deve conter a mensagem "data ou horário passado"                                                                      # com.agendafacil.bdd.CommonSteps.responseContainsMessage(java.lang.String)
   ✔ E nenhum agendamento deve ter sido registrado                                                                                      # com.agendafacil.bdd.CommonSteps.nothingPersisted()
-2026-12-08T14:48:54.831-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.835-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.540-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.543-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF02 @falha
 Esquema do Cenário: Rejeitar solicitação que viola a regra RC01                                                                      # classpath:features/agendamento.feature:57
@@ -996,8 +1045,8 @@ Esquema do Cenário: Rejeitar solicitação que viola a regra RC01              
   ✔ Então a solicitação deve ser rejeitada com status 422                                                                            # com.agendafacil.bdd.CommonSteps.rejectedWithStatus(int)
   ✔ E a resposta deve conter a mensagem "horário de funcionamento"                                                                   # com.agendafacil.bdd.CommonSteps.responseContainsMessage(java.lang.String)
   ✔ E nenhum agendamento deve ter sido registrado                                                                                    # com.agendafacil.bdd.CommonSteps.nothingPersisted()
-2026-12-08T14:48:54.869-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.873-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.571-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.573-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF04 @sucesso @RN05 @RN06
 Cenário: Cancelamento atualiza o status e libera o horário                                     # classpath:features/cancelamento.feature:12
@@ -1006,8 +1055,8 @@ Cenário: Cancelamento atualiza o status e libera o horário                    
   ✔ Quando o cliente solicita o cancelamento desse agendamento                                 # com.agendafacil.bdd.CancelamentoSteps.cancelReferenceAppointment()
   ✔ Então o agendamento deve constar como cancelado                                            # com.agendafacil.bdd.CancelamentoSteps.appointmentCancelled()
   ✔ E uma nova solicitação de "Corte e barba" para "10/03/2027" às "10:00" deve ser confirmada # com.agendafacil.bdd.CancelamentoSteps.slotIsFreeAgain(java.lang.String,java.lang.String,java.lang.String)
-2026-12-08T14:48:54.921-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.924-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.611-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.614-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF04 @falha @RN05
 Cenário: Não é possível cancelar um agendamento já cancelado                                 # classpath:features/cancelamento.feature:19
@@ -1016,8 +1065,8 @@ Cenário: Não é possível cancelar um agendamento já cancelado               
   ✔ Quando o cliente solicita o cancelamento desse agendamento                               # com.agendafacil.bdd.CancelamentoSteps.cancelReferenceAppointment()
   ✔ Então a solicitação deve ser rejeitada com status 409                                    # com.agendafacil.bdd.CommonSteps.rejectedWithStatus(int)
   ✔ E a resposta deve conter a mensagem "já está cancelado"                                  # com.agendafacil.bdd.CommonSteps.responseContainsMessage(java.lang.String)
-2026-12-08T14:48:54.947-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.950-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.635-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.637-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF04 @falha @RN05
 Cenário: Não é possível cancelar um agendamento inexistente      # classpath:features/cancelamento.feature:26
@@ -1025,8 +1074,22 @@ Cenário: Não é possível cancelar um agendamento inexistente      # classpath
   ✔ Quando o cliente solicita o cancelamento do agendamento 9999 # com.agendafacil.bdd.CancelamentoSteps.cancel(java.lang.Long)
   ✔ Então a solicitação deve ser rejeitada com status 404        # com.agendafacil.bdd.CommonSteps.rejectedWithStatus(int)
   ✔ E a resposta deve conter a mensagem "não encontrado"         # com.agendafacil.bdd.CommonSteps.responseContainsMessage(java.lang.String)
-2026-12-08T14:48:54.968-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:54.971-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.652-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.654-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+
+@RF03 @sucesso
+Cenário: Agendamentos de um dia listados em ordem de horário, com o status de cada um       # classpath:features/consulta.feature:12
+  ✔ Dado que hoje é "08/03/2027" às "07:00"                                                 # com.agendafacil.bdd.CommonSteps.today(java.lang.String,java.lang.String)
+  ✔ Dado que existe um agendamento ativo de "Corte e barba" para "10/03/2027" às "14:00"    # com.agendafacil.bdd.CommonSteps.existingConfirmedAppointment(java.lang.String,java.lang.String,java.lang.String)
+  ✔ E que existe um agendamento cancelado de "Corte de cabelo" para "10/03/2027" às "09:00" # com.agendafacil.bdd.CommonSteps.existingCancelledAppointment(java.lang.String,java.lang.String,java.lang.String)
+  ✔ E que existe um agendamento ativo de "Coloração" para "11/03/2027" às "10:00"           # com.agendafacil.bdd.CommonSteps.existingConfirmedAppointment(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Quando o responsável consulta os agendamentos de "10/03/2027"                           # com.agendafacil.bdd.ConsultaSteps.listAppointmentsOn(java.lang.String)
+  ✔ Então devem ser listados os agendamentos:                                               # com.agendafacil.bdd.ConsultaSteps.listedAppointments(io.cucumber.datatable.DataTable)
+      | horário | serviço         | status    |
+      | 09:00   | Corte de cabelo | CANCELLED |
+      | 14:00   | Corte e barba   | CONFIRMED |
+2026-12-08T15:31:31.683-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.686-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF05 @sucesso @RN04
 Cenário: Horários disponíveis consideram a duração do serviço                         # classpath:features/disponibilidade.feature:9
@@ -1035,31 +1098,31 @@ Cenário: Horários disponíveis consideram a duração do serviço             
   ✔ Quando o cliente consulta a disponibilidade de "Corte e barba" para "10/03/2027"  # com.agendafacil.bdd.DisponibilidadeSteps.checkAvailability(java.lang.String,java.lang.String)
   ✔ Então os horários "09:00, 11:00" devem estar disponíveis                          # com.agendafacil.bdd.DisponibilidadeSteps.slotsAvailable(java.lang.String)
   ✔ Mas os horários "09:30, 10:00, 10:30" não devem estar disponíveis                 # com.agendafacil.bdd.DisponibilidadeSteps.slotsNotAvailable(java.lang.String)
-2026-12-08T14:48:55.009-03:00  INFO 24660 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-08T14:48:55.012-03:00  INFO 24660 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
+2026-12-08T15:31:31.715-03:00  INFO 20840 --- [agenda-facil] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.agendafacil.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T15:31:31.718-03:00  INFO 20840 --- [agenda-facil] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.agendafacil.AgendaFacilApplication for test class com.agendafacil.bdd.CucumberSpringConfiguration
 
 @RF05 @RN03
 Cenário: Horários que já passaram não são oferecidos                                   # classpath:features/disponibilidade.feature:17
   ✔ Dado que hoje é "10/03/2027" às "12:10"                                            # com.agendafacil.bdd.CommonSteps.today(java.lang.String,java.lang.String)
   ✔ Quando o cliente consulta a disponibilidade de "Corte de cabelo" para "10/03/2027" # com.agendafacil.bdd.DisponibilidadeSteps.checkAvailability(java.lang.String,java.lang.String)
   ✔ Então o primeiro horário disponível deve ser "12:30"                               # com.agendafacil.bdd.DisponibilidadeSteps.firstAvailable(java.lang.String)
-2026-12-08T14:48:55.091-03:00  WARN 24660 --- [agenda-facil] [           main] o.j.p.l.core.DiscoveryIssueNotifier      : TestEngine with ID 'cucumber' encountered a non-critical issue during test discovery:
+2026-12-08T15:31:31.781-03:00  WARN 20840 --- [agenda-facil] [           main] o.j.p.l.core.DiscoveryIssueNotifier      : TestEngine with ID 'cucumber' encountered a non-critical issue during test discovery:
 
 (1) [WARNING] The classpath resource selector 'features' should not be used to select features in a package. Use the package selector with 'features' instead
-[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.206 s -- in com.agendafacil.bdd.RunCucumberIT
-2026-12-08T14:48:55.091-03:00  WARN 24660 --- [agenda-facil] [           main] o.j.p.l.core.DiscoveryIssueNotifier      : TestEngine with ID 'junit-platform-suite' encountered a non-critical issue during test discovery:
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.925 s -- in com.agendafacil.bdd.RunCucumberIT
+2026-12-08T15:31:31.782-03:00  WARN 20840 --- [agenda-facil] [           main] o.j.p.l.core.DiscoveryIssueNotifier      : TestEngine with ID 'junit-platform-suite' encountered a non-critical issue during test discovery:
 
 (1) [WARNING] [cucumber] The classpath resource selector 'features' should not be used to select features in a package. Use the package selector with 'features' instead (via @Suite com.agendafacil.bdd.RunCucumberIT).
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 56, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- failsafe:3.6.1:verify (default) @ agenda-facil ---
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  33.064 s
-[INFO] Finished at: 2026-12-08T14:48:56-03:00
+[INFO] Total time:  26.828 s
+[INFO] Finished at: 2026-12-08T15:31:33-03:00
 [INFO] ------------------------------------------------------------------------
