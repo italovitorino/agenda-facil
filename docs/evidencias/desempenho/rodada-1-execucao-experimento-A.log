@@ -1,0 +1,72 @@
+﻿==> Subindo banco e aplicação
+powershell :  Image agenda-facil:1.0.0 Building 
+No linha:1 caractere:326
++ ... T = '8081'; powershell -ExecutionPolicy Bypass -File .\perf\run-exper ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image agenda-facil:1.0.0 Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ Image agenda-facil:1.0.0 Built 
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Recreate 
+ Container agenda-facil-app-1 Recreated 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-app-1 Starting 
+ Container agenda-facil-app-1 Started 
+ Container agenda-facil-app-1 Restarting 
+ Container agenda-facil-app-1 Started 
+==> Aguardando a API
+==> Restaurando o estado do banco
+BEGIN
+TRUNCATE TABLE
+INSERT 0 2920
+COMMIT
+ANALYZE
+ agendamentos_semeados | primeiro_dia | ultimo_dia 
+-----------------------+--------------+------------
+                  2920 | 2027-01-04   | 2028-01-03
+(1 row)
+==> Aquecimento (descartado)
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Running 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-k6-run-a4a8e8fdc4b6 Creating 
+ Container agenda-facil-k6-run-a4a8e8fdc4b6 Created 
+===== Experimento WARMUP: 5 VUs por 15s =====
+Requisições ............ 18148
+Tempo médio ............ 3.9 ms
+Mediana ................ 2.17 ms
+p90 / p95 / p99 ........ 7.11 / 9.91 / 27.64 ms
+Máximo ................. 173.83 ms
+Requisições/s (RPS) .... 1209.72
+Taxa de erros .......... 0.00 %
+Checks aprovados ....... 100.00 %
+==> Experimento A
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Running 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-k6-run-3ca230ebd538 Creating 
+ Container agenda-facil-k6-run-3ca230ebd538 Created 
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: availability-test.js
+        output: -
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 1m10s max duration (incl. graceful stop):
+              * availability: 10 looping VUs for 1m0s (gracefulStop: 10s)
+===== Experimento A: 10 VUs por 1m =====
+Requisições ............ 200512
+Tempo médio ............ 2.77 ms
+Mediana ................ 2.53 ms
+p90 / p95 / p99 ........ 3.89 / 4.69 / 7.73 ms
+Máximo ................. 65.62 ms
+Requisições/s (RPS) .... 3342.04
+Taxa de erros .......... 0.00 %
+Checks aprovados ....... 100.00 %
+availability ✓ [ 100% ] 10 VUs  1m0s
+==> Resultados em perf\results\

@@ -1,0 +1,9 @@
+﻿===== Experimento A: 10 VUs por 1m =====
+Requisições ............ 298323
+Tempo médio ............ 1.86 ms
+Mediana ................ 1.71 ms
+p90 / p95 / p99 ........ 2.63 / 3.11 / 4.39 ms
+Máximo ................. 34.96 ms
+Requisições/s (RPS) .... 4972.27
+Taxa de erros .......... 0.00 %
+Checks aprovados ....... 100.00 %

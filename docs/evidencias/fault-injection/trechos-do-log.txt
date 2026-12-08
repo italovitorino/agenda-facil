@@ -1,0 +1,10 @@
+142:2026-12-08T14:48:46.677-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+144:org.springframework.dao.QueryTimeoutException: StatementCallback; SQL [SELECT pg_sleep(5)]; ERROR: canceling statement due to user request
+286:Caused by: org.postgresql.util.PSQLException: ERROR: canceling statement due to user request
+302:[FI-4] latência injetada: 5 s | resposta 503 recebida em 2157 ms
+307:2026-12-08T14:48:46.934-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+309:org.springframework.dao.DataAccessResourceFailureException: FI-1: conexão perdida durante a verificação de conflitos
+438:2026-12-08T14:48:47.016-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+440:org.springframework.jdbc.CannotGetJdbcConnectionException: FI-2: conexão perdida antes do commit
+585:2026-12-08T14:48:47.107-03:00 ERROR 24660 --- [agenda-facil] [           main] c.a.shared.GlobalExceptionHandler        : Falha de infraestrutura ao processar a requisição
+587:org.springframework.dao.DataAccessResourceFailureException: FI-3: conexão perdida após o UPDATE, antes do commit
