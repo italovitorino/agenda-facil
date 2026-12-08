@@ -84,14 +84,17 @@ public class AppointmentService {
 
     @Transactional(readOnly = true)
     public Appointment findById(Long id) {
-        return appointments.findById(id)
-                .orElseThrow(() -> new NotFoundException("Agendamento " + id + " não encontrado."));
+        return appointments.findById(id).orElseThrow(() -> notFound(id));
     }
 
-    /** RN05 + RN06: cancela um agendamento existente e ativo, liberando o horário. */
+    /**
+     * RN05 + RN06: cancela um agendamento existente e ativo, liberando o horário.
+     * A linha fica bloqueada até o commit: entre cancelamentos simultâneos do mesmo agendamento,
+     * só o primeiro encontra o status CONFIRMED; os demais recebem 409.
+     */
     @Transactional
     public Appointment cancel(Long id) {
-        Appointment appointment = findById(id);
+        Appointment appointment = appointments.findByIdForUpdate(id).orElseThrow(() -> notFound(id));
         appointment.cancel(now());
         return appointments.saveAndFlush(appointment);
     }
@@ -99,6 +102,10 @@ public class AppointmentService {
     /** "Agora" no fuso do estabelecimento, com precisão de segundos (a mesma exibida ao consumidor). */
     private LocalDateTime now() {
         return LocalDateTime.now(clock).truncatedTo(ChronoUnit.SECONDS);
+    }
+
+    private static NotFoundException notFound(Long id) {
+        return new NotFoundException("Agendamento " + id + " não encontrado.");
     }
 
     private static boolean isOverlapViolation(Throwable ex) {

@@ -167,7 +167,7 @@ class AppointmentServiceTest {
         @Test
         void cancelsActiveAppointmentAndRecordsWhen() {                                             // RN05/RN06
             Appointment active = confirmedAppointment();
-            when(appointments.findById(1L)).thenReturn(Optional.of(active));
+            when(appointments.findByIdForUpdate(1L)).thenReturn(Optional.of(active));
             when(appointments.saveAndFlush(active)).thenReturn(active);
 
             Appointment cancelled = service.cancel(1L);
@@ -180,7 +180,7 @@ class AppointmentServiceTest {
         void rejectsCancellingAnAlreadyCancelledAppointment() {                                    // RN05
             Appointment alreadyCancelled = confirmedAppointment();
             alreadyCancelled.cancel(NOW.minusHours(1));
-            when(appointments.findById(1L)).thenReturn(Optional.of(alreadyCancelled));
+            when(appointments.findByIdForUpdate(1L)).thenReturn(Optional.of(alreadyCancelled));
 
             assertThatThrownBy(() -> service.cancel(1L)).isInstanceOf(ConflictException.class);
             assertThat(alreadyCancelled.getCancelledAt()).as("data original preservada").isEqualTo(NOW.minusHours(1));
@@ -189,7 +189,7 @@ class AppointmentServiceTest {
 
         @Test
         void rejectsCancellingUnknownAppointment() {                                               // RN05
-            when(appointments.findById(42L)).thenReturn(Optional.empty());
+            when(appointments.findByIdForUpdate(42L)).thenReturn(Optional.empty());
 
             assertThatThrownBy(() -> service.cancel(42L)).isInstanceOf(NotFoundException.class);
         }

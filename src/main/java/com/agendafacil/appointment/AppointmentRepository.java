@@ -2,8 +2,12 @@ package com.agendafacil.appointment;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
+
+import jakarta.persistence.LockModeType;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -17,6 +21,15 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
      */
     @Query(value = "SELECT 1 FROM (SELECT pg_advisory_xact_lock(:dayKey)) AS schedule_lock", nativeQuery = true)
     Integer lockScheduleDay(@Param("dayKey") long dayKey);
+
+    /**
+     * Busca o agendamento bloqueando a linha até o fim da transação ({@code SELECT ... FOR UPDATE}).
+     * Usada no cancelamento (RN05): cancelamentos simultâneos do mesmo agendamento passam a ser
+     * serializados, e quem chega depois enxerga o status já gravado por quem chegou antes.
+     */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select a from Appointment a where a.id = :id")
+    Optional<Appointment> findByIdForUpdate(@Param("id") Long id);
 
     /** RN04: existe algum agendamento confirmado cujo intervalo se sobrepõe a {@code [start, end)}? */
     @Query("""
