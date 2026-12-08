@@ -2,8 +2,11 @@ package com.agendafacil.appointment;
 
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.agendafacil.appointment.dto.CreateAppointmentRequest;
 import com.agendafacil.catalog.ServiceOffering;
@@ -13,11 +16,15 @@ import com.agendafacil.shared.BusinessRuleException;
 import com.agendafacil.shared.ConflictException;
 import com.agendafacil.shared.NotFoundException;
 
+import jakarta.persistence.criteria.Predicate;
+
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Regras de agendamento (RF02), consulta (RF03) e cancelamento (RF04). */
+/** Regras de agendamento (RF02), consulta e listagem (RF03) e cancelamento (RF04). */
 @Service
 public class AppointmentService {
 
@@ -80,6 +87,26 @@ public class AppointmentService {
             }
             throw ex;
         }
+    }
+
+    /**
+     * RF03: agendamentos cadastrados, em ordem de horário, com filtros opcionais por dia e por status.
+     * Os cancelados também são listados, porque fazem parte do histórico.
+     */
+    @Transactional(readOnly = true)
+    public List<Appointment> list(LocalDate date, AppointmentStatus status) {
+        Specification<Appointment> filters = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (date != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("startAt"), date.atStartOfDay()));
+                predicates.add(cb.lessThan(root.get("startAt"), date.plusDays(1).atStartOfDay()));
+            }
+            if (status != null) {
+                predicates.add(cb.equal(root.get("status"), status));
+            }
+            return cb.and(predicates.toArray(Predicate[]::new));
+        };
+        return appointments.findAll(filters, Sort.by("startAt", "id"));
     }
 
     @Transactional(readOnly = true)

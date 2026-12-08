@@ -2,6 +2,7 @@ package com.agendafacil.appointment;
 
 import java.net.URI;
 import java.time.LocalDate;
+import java.util.List;
 
 import com.agendafacil.appointment.dto.AppointmentResponse;
 import com.agendafacil.appointment.dto.AvailabilityResponse;
@@ -50,6 +51,18 @@ public class AppointmentController {
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(appointment.getId()).toUri();
         return ResponseEntity.created(location).body(AppointmentResponse.from(appointment));
+    }
+
+    @GetMapping
+    @Operation(summary = "RF03 - Lista os agendamentos cadastrados, em ordem de horário")
+    @ApiResponse(responseCode = "200", description = "Agendamentos encontrados (podem ser zero)")
+    @ApiResponse(responseCode = "400", description = "Data ou status em formato inválido")
+    public List<AppointmentResponse> list(
+            @Parameter(description = "Somente os agendamentos que começam nesse dia", example = "2030-03-11")
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+            @Parameter(description = "Somente os agendamentos com esse status")
+            @RequestParam(required = false) AppointmentStatus status) {
+        return appointmentService.list(date, status).stream().map(AppointmentResponse::from).toList();
     }
 
     @GetMapping("/{id}")
