@@ -31,7 +31,7 @@ public record CreateAppointmentRequest(
         String clientContact,
 
         // Estrito: sem "lenient", o Jackson descartaria um sufixo "Z" e gravaria o horário UTC como se fosse local.
-        @Schema(example = "2027-03-10T10:00:00",
+        @Schema(example = "2030-03-11T10:00:00",
                 description = "Início do atendimento, no fuso do estabelecimento (ISO-8601 sem fuso horário)")
         @JsonFormat(lenient = OptBoolean.FALSE)
         @NotNull(message = "A data e o horário do agendamento são obrigatórios.")

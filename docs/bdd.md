@@ -16,17 +16,18 @@
 | [`agendamento.feature`](../src/test/resources/features/agendamento.feature) | RF02: sucesso, conflito, limites de sobreposição, solicitações inválidas |
 | [`cancelamento.feature`](../src/test/resources/features/cancelamento.feature) | RF04: cancelamento que libera o horário, já cancelado, inexistente |
 | [`disponibilidade.feature`](../src/test/resources/features/disponibilidade.feature) | RF05: disponibilidade considerando a duração e o horário atual |
+| [`consulta.feature`](../src/test/resources/features/consulta.feature) | RF03: listagem dos agendamentos de um dia, em ordem de horário, com o status de cada um |
 | [`RunCucumberIT`](../src/test/java/com/agendafacil/bdd/RunCucumberIT.java) | Suíte JUnit que executa todos os `.feature` |
 | [`CommonSteps`](../src/test/java/com/agendafacil/bdd/CommonSteps.java) | Passos reutilizados: relógio, estado inicial, status, mensagem, persistência |
-| [`AgendamentoSteps`](../src/test/java/com/agendafacil/bdd/AgendamentoSteps.java), [`CancelamentoSteps`](../src/test/java/com/agendafacil/bdd/CancelamentoSteps.java), [`DisponibilidadeSteps`](../src/test/java/com/agendafacil/bdd/DisponibilidadeSteps.java) | Passos específicos de cada funcionalidade |
+| [`AgendamentoSteps`](../src/test/java/com/agendafacil/bdd/AgendamentoSteps.java), [`CancelamentoSteps`](../src/test/java/com/agendafacil/bdd/CancelamentoSteps.java), [`DisponibilidadeSteps`](../src/test/java/com/agendafacil/bdd/DisponibilidadeSteps.java), [`ConsultaSteps`](../src/test/java/com/agendafacil/bdd/ConsultaSteps.java) | Passos específicos de cada funcionalidade |
 
 ## Cenários
 
-São 7 cenários e 2 esquemas de cenário (4 + 5 exemplos), que somam **16 execuções**.
+São 8 cenários e 2 esquemas de cenário (4 + 5 exemplos), que somam **17 execuções**.
 
 | # | Cenário | Tipo | Regras | Verificações |
 |---|---|---|---|---|
-| 1 | Agendamento confirmado com sucesso | Sucesso | RF02, RN07 | 201, status `CONFIRMED`, fim = início + duração, recurso consultável via `Location`, 1 linha confirmada no banco |
+| 1 | Agendamento confirmado com sucesso | Sucesso | RF02, RN07 | Pré-condição: nenhum agendamento no dia escolhido (verificada no banco). 201, status `CONFIRMED`, fim = início + duração, recurso consultável via `Location`, 1 linha confirmada no banco |
 | 2 | Impedir agendamento em horário ocupado, considerando a duração | Falha | RN04 | Existe 10:00–11:00 (60 min); um pedido às 10:30 de outro serviço é rejeitado com 409, mensagem "não está disponível", e continua existindo apenas 1 agendamento ativo |
 | 3–6 | Esquema: limites de sobreposição com 10:00–11:00 | Regra de negócio | RN04 | Análise de valor-limite: 09:30 (+30 min, termina às 10:00) → 201; 09:01 (+60 min) → 409; 10:59 → 409; 11:00 → 201 |
 | 7–11 | Esquema: rejeitar solicitação que viola uma regra | Falha | RN01, RN02, RN03, RC01 | Nome vazio → 400; contato vazio → 400; serviço "Massagem" (não cadastrado) → 422; 05/03/2027 (passado) → 422; 17:30 + 60 min (após as 18:00) → 422. Em **todos**, nenhum agendamento é gravado |
@@ -35,6 +36,7 @@ São 7 cenários e 2 esquemas de cenário (4 + 5 exemplos), que somam **16 execu
 | 14 | Não é possível cancelar um agendamento inexistente | Falha | RN05 | 404, mensagem "não encontrado" |
 | 15 | Horários disponíveis consideram a duração do serviço | Sucesso | RF05, RN04 | Com 10:00–11:00 ocupado, para um serviço de 60 min: 09:00 e 11:00 disponíveis; 09:30, 10:00 e 10:30 indisponíveis |
 | 16 | Horários que já passaram não são oferecidos | Regra de negócio | RF05, RN03 | Às 12:10, o primeiro horário oferecido no mesmo dia é 12:30 |
+| 17 | Agendamentos de um dia listados em ordem de horário, com o status de cada um | Sucesso | RF03 | Com 09:00 (cancelado) e 14:00 (ativo) em 10/03 e outro agendamento em 11/03, a consulta de 10/03 lista exatamente 09:00 `CANCELLED` e 14:00 `CONFIRMED`, nessa ordem |
 
 Os cenários usam *tags* (`@sucesso`, `@falha`, `@RN04` etc.) para facilitar a filtragem.
 
@@ -64,7 +66,7 @@ Execução real, copiada para [`docs/evidencias/bdd/`](evidencias/bdd/):
 
 - [`cucumber.html`](evidencias/bdd/cucumber.html): relatório do Cucumber (abrir no navegador);
 - [`cucumber.json`](evidencias/bdd/cucumber.json);
-- [`com.agendafacil.bdd.RunCucumberIT.txt`](evidencias/bdd/com.agendafacil.bdd.RunCucumberIT.txt): `Tests run: 16, Failures: 0, Errors: 0`.
+- [`com.agendafacil.bdd.RunCucumberIT.txt`](evidencias/bdd/com.agendafacil.bdd.RunCucumberIT.txt): `Tests run: 17, Failures: 0, Errors: 0`.
 
 O log completo da execução, com a saída `pretty` de cada passo, está em [`execucao-mvn-clean-verify.log`](evidencias/execucao-mvn-clean-verify.log).
 

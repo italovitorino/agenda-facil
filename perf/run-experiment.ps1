@@ -12,8 +12,11 @@
     5. executa o experimento e grava os resultados em perf/results/.
 
 .EXAMPLE
-  .\perf\run-experiment.ps1 -Experiment A
-  .\perf\run-experiment.ps1 -Experiment B
+  powershell -ExecutionPolicy Bypass -File .\perf\run-experiment.ps1 -Experiment A
+  powershell -ExecutionPolicy Bypass -File .\perf\run-experiment.ps1 -Experiment B
+
+  "-ExecutionPolicy Bypass" vale só para essa execução. Ele é necessário quando a política
+  de execução do Windows PowerShell bloqueia scripts (o padrão em Windows cliente é Restricted).
 #>
 param(
     [Parameter(Mandatory = $true)]

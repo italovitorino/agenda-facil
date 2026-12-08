@@ -90,7 +90,7 @@ public class AppointmentController {
     @ApiResponse(responseCode = "503", description = "Falha ou lentidão na consulta ao banco")
     public AvailabilityResponse availability(
             @Parameter(example = "2") @RequestParam Long serviceId,
-            @Parameter(example = "2027-03-10") @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+            @Parameter(example = "2030-03-11") @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return availabilityService.findAvailableSlots(serviceId, date);
     }
 }

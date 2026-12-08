@@ -4,11 +4,11 @@
 
 O objetivo é avaliar se a API responde adequadamente quando uma dependência falha **no meio do processamento**, e se as regras de negócio e a consistência dos dados se mantêm.
 
-**Mecanismo:** testes `@SpringBootTest` com a aplicação real (controllers, serviços, transações, Flyway) e **PostgreSQL real** (Testcontainers). O único componente alterado é o `AppointmentRepository`, envolvido por um **spy do Mockito** (`@MockitoSpyBean`). O spy delega tudo à implementação real, exceto o método escolhido como ponto de injeção, e é restaurado após cada teste.
+**Mecanismo:** testes `@SpringBootTest` com a aplicação real (controllers, serviços, transações, Flyway) e **PostgreSQL real** (Testcontainers). Nos cenários de exceção (FI-1 a FI-3), o único componente alterado é o `AppointmentRepository`, envolvido por um **spy do Mockito** (`@MockitoSpyBean`). O spy delega tudo à implementação real, exceto o método escolhido como ponto de injeção, e é restaurado após cada teste.
 
 - O código de produção **não tem nenhum gancho de teste**. A falha entra pela dependência, como aconteceria numa queda real.
 - Para simular falhas **parciais** (a operação chega ao banco e só depois falha), o spy primeiro executa a chamada real e então lança a exceção. Isso é feito por [`RealCall`](../src/test/java/com/agendafacil/faultinjection/RealCall.java), porque `callRealMethod()` não se aplica a repositórios Spring Data, que são proxies JDK.
-- Para simular **lentidão**, a latência é injetada **no próprio PostgreSQL** (`SELECT pg_sleep(5)` na mesma transação), e não com `Thread.sleep` na JVM. Assim o teste exercita o mecanismo real de cancelamento de consultas do driver.
+- Para simular **lentidão** (FI-4), nenhum código é substituído. Outra transação mantém um **lock exclusivo real** na tabela `appointments`, e a própria consulta SQL da aplicação fica bloqueada no PostgreSQL. Assim o teste exercita o mecanismo real de timeout e de cancelamento de consultas, exatamente na consulta que a aplicação executa em produção.
 
 As verificações de cada cenário cobrem:
 
@@ -58,17 +58,17 @@ Testes: [`faultinjection/`](../src/test/java/com/agendafacil/faultinjection/).
 | Consistência | No banco: `status = CONFIRMED`, `cancelled_at = NULL`. Uma nova reserva no mesmo horário recebe `409`. Repetir o cancelamento depois da falha funciona (`200 CANCELLED`) |
 | Teste | `CancellationFaultInjectionIT.failureAfterStatusUpdateKeepsAppointmentActive` |
 
-### FI-4: Banco lento na consulta de disponibilidade (RF05)
+### FI-4: Banco bloqueado na consulta de disponibilidade (RF05)
 
 | Item | Descrição |
 |---|---|
 | Funcionalidade | RF05: verificar disponibilidade |
-| Ponto de injeção | `AppointmentRepository.findConfirmedIntervalsOverlapping`: antes da consulta real, a mesma transação executa `pg_sleep(5)` no PostgreSQL |
-| Falha | Latência de 5 s na dependência, acima do tempo-limite da operação (`agenda.availability-timeout-seconds = 2`) |
-| Comportamento esperado | Não deixar o cliente esperando indefinidamente: o timeout transacional (`@Transactional(timeoutString = ...)`) propaga o prazo restante ao JDBC, o driver cancela a consulta e a API responde rapidamente |
-| Resposta ao consumidor | `503` genérico, recebido em **~2,2 s** (e não em 5 s ou mais) |
-| Consistência | Operação somente leitura, sem efeitos colaterais. Sem a falha, a mesma consulta responde `200` (a conexão devolvida ao pool está saudável) |
-| Teste | `AvailabilityFaultInjectionIT.slowDatabaseIsCutByTransactionTimeout` |
+| Ponto de injeção | `AppointmentRepository.findConfirmedIntervalsOverlapping`, a consulta dos horários ocupados. Outra transação executa `LOCK TABLE appointments IN ACCESS EXCLUSIVE MODE` (como faria uma migração ou uma manutenção pesada) e a consulta real da aplicação fica bloqueada no PostgreSQL |
+| Falha | Espera indefinida pela dependência, acima do tempo-limite da operação (`agenda.availability-timeout-seconds = 2`). Uma válvula de segurança libera o lock após 10 s, para que uma eventual regressão faça o teste falhar em vez de travar |
+| Comportamento esperado | Não deixar o cliente esperando o lock: o timeout transacional (`@Transactional(timeoutString = ...)`) propaga o prazo restante à consulta JPA, o driver cancela a consulta no PostgreSQL e a API responde rapidamente |
+| Resposta ao consumidor | `503` genérico, recebido em **~2,1 s**. O teste exige entre 1,5 s e 3,5 s, ou seja, perto do tempo-limite e muito antes de o lock ser liberado |
+| Consistência | Operação somente leitura, sem efeitos colaterais. O spy confirma que a espera aconteceu em `findConfirmedIntervalsOverlapping`, e o log mostra o cancelamento da própria consulta da aplicação (`select a1_0.start_at,a1_0.end_at from appointments ...`). Liberado o lock, a mesma consulta responde `200` (a conexão devolvida ao pool está saudável) |
+| Teste | `AvailabilityFaultInjectionIT.blockedOccupiedSlotsQueryIsCutByTransactionTimeout` |
 
 ## Resultados observados (execução real)
 
@@ -77,13 +77,19 @@ Testes: [`faultinjection/`](../src/test/java/com/agendafacil/faultinjection/).
 | FI-1 | Passou | 503; nenhuma escrita tentada |
 | FI-2 | Passou | 503; rollback confirmado; recuperação com id 2 |
 | FI-3 | Passou | 503; agendamento permaneceu `CONFIRMED`; novo POST → 409; novo cancelamento → 200 |
-| FI-4 | Passou | `[FI-4] latência injetada: 5 s … resposta 503 recebida em 2157 ms`. No log: `QueryTimeoutException ... ERROR: canceling statement due to user request` |
+| FI-4 | Passou | `[FI-4] tabela bloqueada por outra transação … resposta 503 recebida em 2056 ms`. No log: `QueryTimeoutException: JDBC exception executing SQL [ERROR: canceling statement due to user request] [select a1_0.start_at,a1_0.end_at from appointments ...]` |
 
 Evidências em [`docs/evidencias/fault-injection/`](evidencias/fault-injection/): relatórios do Failsafe (`*.txt` e `TEST-*.xml`) e [`trechos-do-log.txt`](evidencias/fault-injection/trechos-do-log.txt), com a exceção injetada em cada cenário, registrada pelo `GlobalExceptionHandler`.
 
 ### O que a primeira execução revelou
 
 Na primeira execução, FI-2 e FI-3 retornaram **500** em vez de 503. A causa não estava na aplicação, mas no próprio mecanismo de injeção: `invocation.callRealMethod()` falha em spies de repositórios Spring Data (`MockitoException: Cannot call abstract real method`), porque o spy é criado sobre a interface. O problema foi corrigido com [`RealCall`](../src/test/java/com/agendafacil/faultinjection/RealCall.java), que delega à implementação real. O episódio mostrou que a resposta 500 genérica também se comporta bem: não vazou detalhes e nada foi gravado.
+
+### Revisão do FI-4
+
+A primeira versão do FI-4 injetava a latência com um `SELECT pg_sleep(5)` executado pelo teste, na mesma transação, antes da consulta real. O timeout cancelava esse `pg_sleep`, e não a consulta da aplicação, que nem chegava a ser executada (o log mostrava `SQL [SELECT pg_sleep(5)]`). Além disso, a asserção aceitava qualquer resposta abaixo de 5 s.
+
+A versão atual bloqueia a tabela e faz a **própria consulta da aplicação** esperar. Ela também exige a resposta entre 1,5 s e 3,5 s. Para verificar que o teste detecta a regressão, o timeout foi removido temporariamente de `AvailabilityService`. O FI-4 falhou como esperado (`Status expected:<503> but was:<200>`, com a resposta só depois de a válvula de segurança liberar o lock) e não ficou travado.
 
 ## Análise de consistência
 
@@ -99,4 +105,4 @@ Na primeira execução, FI-2 e FI-3 retornaram **500** em vez de 503. A causa n�
 3. **Cabeçalho `Retry-After`** nas respostas 503, para orientar o cliente sobre quando tentar de novo.
 4. **Circuit breaker** em volta do acesso ao banco, para falhar rápido durante uma indisponibilidade prolongada e não acumular threads esperando conexões.
 5. **Falhas de rede reais** com Toxiproxy (Testcontainers), que injeta latência e quedas de conexão na camada TCP e complementa a injeção no nível de componente feita aqui.
-6. **Timeouts explícitos também na escrita.** Hoje só a disponibilidade tem timeout; o agendamento depende do `connection-timeout` do Hikari (3 s) e dos padrões do driver.
+6. **Timeouts explícitos também na escrita.** Hoje só a disponibilidade tem timeout. O agendamento depende do `connection-timeout` do Hikari (3 s) e dos padrões do driver. Com a mesma tabela bloqueada do FI-4, um `POST /appointments` simplesmente espera o lock ser liberado.
