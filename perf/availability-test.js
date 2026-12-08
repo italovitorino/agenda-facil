@@ -5,6 +5,7 @@
 //   EXPERIMENT=A  -> 10 usuários virtuais simultâneos durante 1 minuto
 //   EXPERIMENT=B  -> 30 usuários virtuais simultâneos durante 1 minuto
 //   EXPERIMENT=WARMUP -> aquecimento da JVM (20 VUs, 60 s), descartado
+//   START_DATE=aaaa-mm-dd -> primeiro dos 365 dias semeados (obrigatório; definido pelos scripts)
 //
 // Aquecimento: uma primeira rodada com 15 s de aquecimento mostrou que a JVM ainda estava
 // sendo otimizada pelo JIT durante a medição (ver docs/desempenho.md). Por isso o
@@ -41,8 +42,14 @@ export const options = {
     summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
 };
 
-// Faixa de dias semeada por seed-perf-data.sql
-const FIRST_DAY_UTC = Date.UTC(2027, 0, 4);
+// Faixa de dias semeada por seed-perf-data.sql. O primeiro dia (START_DATE, aaaa-mm-dd) é calculado
+// pelos scripts run-experiment.* como CURRENT_DATE + 30 e passado ao seed e ao k6, de modo que
+// todos os dias consultados estejam no futuro, qualquer que seja a data de execução.
+const START_DATE = __ENV.START_DATE || '';
+if (!/^\d{4}-\d{2}-\d{2}$/.test(START_DATE)) {
+    throw new Error('START_DATE (aaaa-mm-dd) é obrigatório e deve ser o primeiro dia semeado. Use perf/run-experiment.ps1 ou .sh.');
+}
+const FIRST_DAY_UTC = Date.parse(`${START_DATE}T00:00:00Z`);
 const SEEDED_DAYS = 365;
 const SERVICE_IDS = [1, 2, 3];
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -70,6 +77,7 @@ export function handleSummary(data) {
     const result = {
         experimento: EXPERIMENT,
         endpoint: 'GET /appointments/availability',
+        primeiroDiaSemeado: START_DATE,
         usuariosVirtuais: profile.vus,
         duracao: profile.duration,
         totalRequisicoes: metrics.http_reqs.values.count,
@@ -88,6 +96,7 @@ export function handleSummary(data) {
     const text = [
         '',
         `===== Experimento ${EXPERIMENT}: ${profile.vus} VUs por ${profile.duration} =====`,
+        `Dias consultados ....... ${SEEDED_DAYS} a partir de ${START_DATE}`,
         `Requisições ............ ${result.totalRequisicoes}`,
         `Tempo médio ............ ${result.tempoMedioMs} ms`,
         `Mediana ................ ${result.medianaMs} ms`,
