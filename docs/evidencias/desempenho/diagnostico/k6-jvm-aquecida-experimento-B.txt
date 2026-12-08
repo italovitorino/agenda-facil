@@ -1,0 +1,9 @@
+﻿===== Experimento B: 30 VUs por 1m =====
+Requisições ............ 290912
+Tempo médio ............ 5.94 ms
+Mediana ................ 5.02 ms
+p90 / p95 / p99 ........ 10.92 / 13.15 / 18.49 ms
+Máximo ................. 88.17 ms
+Requisições/s (RPS) .... 4848.44
+Taxa de erros .......... 0.00 %
+Checks aprovados ....... 100.00 %

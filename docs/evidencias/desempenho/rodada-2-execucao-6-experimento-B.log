@@ -1,0 +1,67 @@
+﻿==> Subindo banco e aplicação
+powershell :  Image agenda-facil:1.0.0 Building 
+ Image agenda-facil:1.0.0 Built 
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Recreate 
+ Container agenda-facil-app-1 Recreated 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-app-1 Starting 
+ Container agenda-facil-app-1 Started 
+ Container agenda-facil-app-1 Restarting 
+ Container agenda-facil-app-1 Started 
+==> Aguardando a API
+==> Restaurando o estado do banco
+BEGIN
+TRUNCATE TABLE
+INSERT 0 2920
+COMMIT
+ANALYZE
+ agendamentos_semeados | primeiro_dia | ultimo_dia 
+-----------------------+--------------+------------
+                  2920 | 2027-01-04   | 2028-01-03
+(1 row)
+==> Aquecimento (descartado)
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Running 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-k6-run-28ad4e0f151b Creating 
+ Container agenda-facil-k6-run-28ad4e0f151b Created 
+===== Experimento WARMUP: 20 VUs por 60s =====
+Requisições ............ 292843
+Tempo médio ............ 3.89 ms
+Mediana ................ 3.34 ms
+p90 / p95 / p99 ........ 6.09 / 7.74 / 13.6 ms
+Máximo ................. 115.39 ms
+Requisições/s (RPS) .... 4880.74
+Taxa de erros .......... 0.00 %
+Checks aprovados ....... 100.00 %
+==> Experimento B
+ Container agenda-facil-db-1 Running 
+ Container agenda-facil-app-1 Running 
+ Container agenda-facil-db-1 Waiting 
+ Container agenda-facil-db-1 Healthy 
+ Container agenda-facil-k6-run-68ef42b29ebe Creating 
+ Container agenda-facil-k6-run-68ef42b29ebe Created 
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: availability-test.js
+        output: -
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 1m10s max duration (incl. graceful stop):
+              * availability: 30 looping VUs for 1m0s (gracefulStop: 10s)
+===== Experimento B: 30 VUs por 1m =====
+Requisições ............ 329601
+Tempo médio ............ 5.24 ms
+Mediana ................ 4.48 ms
+p90 / p95 / p99 ........ 9.48 / 11.34 / 15.68 ms
+Máximo ................. 43.29 ms
+Requisições/s (RPS) .... 5493.33
+Taxa de erros .......... 0.00 %
+Checks aprovados ....... 100.00 %
+availability ✓ [ 100% ] 30 VUs  1m0s
+==> Resultados em perf\results\

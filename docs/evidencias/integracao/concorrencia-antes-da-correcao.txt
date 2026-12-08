@@ -1,0 +1,88 @@
+-------------------------------------------------------------------------------
+Test set: com.agendafacil.integration.ConcurrentBookingIT
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 84.99 s <<< FAILURE! -- in com.agendafacil.integration.ConcurrentBookingIT
+com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed()[1] -- Time elapsed: 12.38 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {201=1L, 503=19L}
+to contain only:
+  [201=1L, 409=19L]
+map entries not found:
+  [409=19L]
+and map entries not expected:
+  [503=19L]
+
+	at com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed(ConcurrentBookingIT.java:74)
+
+com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed()[4] -- Time elapsed: 11.09 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {201=1L, 503=19L}
+to contain only:
+  [201=1L, 409=19L]
+map entries not found:
+  [409=19L]
+and map entries not expected:
+  [503=19L]
+
+	at com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed(ConcurrentBookingIT.java:74)
+
+com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed()[6] -- Time elapsed: 11.15 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {201=1L, 503=19L}
+to contain only:
+  [201=1L, 409=19L]
+map entries not found:
+  [409=19L]
+and map entries not expected:
+  [503=19L]
+
+	at com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed(ConcurrentBookingIT.java:74)
+
+com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed()[7] -- Time elapsed: 11.09 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {201=1L, 503=19L}
+to contain only:
+  [201=1L, 409=19L]
+map entries not found:
+  [409=19L]
+and map entries not expected:
+  [503=19L]
+
+	at com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed(ConcurrentBookingIT.java:74)
+
+com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed()[8] -- Time elapsed: 11.13 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {201=1L, 503=19L}
+to contain only:
+  [201=1L, 409=19L]
+map entries not found:
+  [409=19L]
+and map entries not expected:
+  [503=19L]
+
+	at com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed(ConcurrentBookingIT.java:74)
+
+com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed()[9] -- Time elapsed: 11.11 s <<< FAILURE!
+java.lang.AssertionError: 
+[distribuição de status HTTP (status -> quantidade)] 
+Expecting map:
+  {201=1L, 503=19L}
+to contain only:
+  [201=1L, 409=19L]
+map entries not found:
+  [409=19L]
+and map entries not expected:
+  [503=19L]
+
+	at com.agendafacil.integration.ConcurrentBookingIT.onlyOneOfManySimultaneousRequestsForTheSameSlotIsConfirmed(ConcurrentBookingIT.java:74)
+
