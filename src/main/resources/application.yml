@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: agenda-facil
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/agendafacil}
+    username: ${DB_USER:agendafacil}
+    password: ${DB_PASSWORD:agendafacil}
+    hikari:
+      # Falha rápida quando o banco está indisponível (em vez do padrão de 30 s).
+      connection-timeout: 3000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+
+# Parâmetros de negócio da agenda (ver docs/regras-de-negocio.md)
+agenda:
+  zone: America/Sao_Paulo
+  opening: "08:00"
+  closing: "18:00"
+  slot-step: 30m
+  availability-timeout-seconds: 2
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
